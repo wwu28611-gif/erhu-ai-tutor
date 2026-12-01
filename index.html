@@ -140,7 +140,12 @@ nav{grid-template-columns:repeat(7,1fr)}
 .m{display:grid;grid-template-columns:5rem 1fr 3.2rem;align-items:center;gap:.75rem;margin:.7rem 0}
 .bar{height:.5rem;border-radius:1rem;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:1rem;transition:width .6s var(--ease)}
 textarea{width:100%;margin:.9rem 0;border:1px solid var(--ln);background:var(--sf2);border-radius:var(--rm);padding:.75rem;resize:vertical}
-.ref{width:100%;border-radius:var(--rm);margin-top:.9rem}
+.ref{width:100%;border-radius:var(--rm);margin-top:.9rem;border:1px solid var(--ln);background:#fff}
+.imprng{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:.9rem}.imprng label{display:flex;align-items:center;gap:.4rem}.imprng input{width:4.5rem;border:1px solid var(--ln);background:var(--sf2);border-radius:.6rem;padding:.4rem .5rem}
+.impst{white-space:pre-line;margin:.9rem 0 0;padding:.65rem .8rem;border-radius:var(--rm);background:var(--acs);color:var(--fg);font-size:.875rem}.impst.bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.impk{display:flex;flex-direction:column;gap:.35rem;margin-top:1.1rem;font-size:.875rem}.impk input{width:100%;border:1px solid var(--ln);background:var(--sf2);border-radius:var(--rm);padding:.65rem .75rem}
+#prt{display:none}
+@media print{@page{margin:14mm 12mm}body.printing{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff;color:#000}body.printing>*:not(#prt){display:none!important}body.printing #prt{display:block;color:#000}#prt h1{font-size:20pt;text-align:center;margin:0 0 4pt}#prt .pm{text-align:center;margin:0 0 14pt;font-size:10pt}#prt .pf{text-align:center;font-size:8pt;color:#777;margin-top:16pt}#prt .sc,#prt .staff{color:#000}#prt .mr,#prt .dy{display:none}#prt .jm{break-inside:avoid}#prt .jc .d{font-size:1.25rem}#prt .jc.dash .d{color:#000}#prt .jc.u1 .ul::before,#prt .jc.u2 .ul::after{background:#000}#prt svg{break-inside:auto}}
 .x{background:none;border:0;color:var(--mut2);font-size:1.5rem;cursor:pointer;padding:0 .3rem}
 
 .pt{position:relative;padding-right:3rem}
@@ -761,10 +766,19 @@ body.camlive .lbar{top:auto;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px)
  <button class="btn ghost lg" id="hClr" data-i="clear"></button>
  <div class="gap"></div><p class="lbl adv" data-i="imp"></p>
  <div class="card adv"><p class="mut" data-i="impHint" style="margin-top:0"></p>
-  <label class="btn alt" for="imgIn"><span data-i="impBtn"></span></label><input type="file" id="imgIn" accept="image/*" hidden>
-  <img id="refImg" class="ref" alt="" hidden>
+  <label class="btn alt" for="imgIn"><span data-i="impBtn"></span></label><input type="file" id="imgIn" accept="image/*,application/pdf,.pdf" multiple hidden>
+  <div id="impAct" hidden>
+   <div class="imprng" id="impRng" hidden><span class="mut" id="impTot"></span><label><span data-i="impFrom"></span><input type="number" id="impFrom" min="1" value="1" inputmode="numeric"></label><label><span data-i="impTo"></span><input type="number" id="impTo" min="1" value="1" inputmode="numeric"></label></div>
+   <img id="refImg" class="ref" alt="" hidden>
+   <button class="btn" id="impAi" style="margin-top:.9rem"><svg class="ic"><use href="#i-ai"/></svg><span data-i="impAi"></span></button>
+   <div class="row2 r2e" style="margin-top:.6rem"><button class="btn alt" id="impClean"><span data-i="impClean"></span></button><button class="btn alt" id="impPrint"><span data-i="impPrint"></span></button></div>
+  </div>
+  <p class="impst" id="impSt" role="status" hidden></p>
+  <label class="impk"><span data-i="impKey"></span><input type="password" id="akIn" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+  <p class="mut" data-i="impKeyD" style="font-size:.8125rem;margin:.35rem 0 0"></p>
   <textarea id="txtIn" rows="3" placeholder="1 2 3 5- | 6 5. 3_ 2 1"></textarea>
-  <button class="btn" id="useTxt" data-i="useTxt"></button></div>
+  <button class="btn" id="useTxt" data-i="useTxt"></button>
+  <p class="lbl" id="impLibL" data-i="impLib" style="margin-top:1.25rem" hidden></p><div class="list" id="impLib" hidden></div></div>
 </div></section>
 <section id="v-task"><div class="narrow">
  <div class="pt"><h1 data-i="tTask"></h1><p data-i="subTask"></p><button class="hq" data-help="task" aria-label="Help">?</button></div>
@@ -929,8 +943,32 @@ hist|練習紀錄|History|練習履歴
 histEmpty|完成一次練習後會自動保存|Finished sessions are saved here|練習後に自動保存されます
 clear|清除紀錄|Clear history|履歴を消去
 imp|匯入樂譜|Import a score|楽譜を取り込む
-impHint|可匯入照片作對照。PDF 與自動識譜需要原生 App。也可以在下方輸入簡譜：1–7 為音，’ 高八度，, 低八度，# 升，- 延長，. 附點，_ 八分，0 休止符，｜小節線。|Import a photo for reference. PDF and automatic recognition need the native app. Or type jianpu below: 1–7 notes, ’ high, , low, # sharp, - extend, . dotted, _ eighth, ｜bar.|写真は参照表示のみ。PDFと自動認識はアプリ版で対応予定。下に簡譜も入力できます。
-impBtn|選擇照片|Choose photo|写真を選ぶ
+impHint|匯入照片或 PDF 樂譜（簡譜、五線譜都可以），AI 會辨識二胡旋律並用二胡音色演奏，也能轉成清晰的電子 PDF。也可以在下方直接輸入或修改簡譜：1–7 為音，' 高八度，, 低八度，# 升，- 延長一拍，. 附點，_ 八分，= 十六分，0 休止，｜小節線，開頭可寫 1=D 4/4 q=72。|Import a photo or PDF score (numbered or staff notation). AI reads the erhu melody, plays it with an erhu sound and can turn it into a clean PDF. You can also type or edit numbered notation below: 1–7 notes, ' octave up, , octave down, # sharp, - one more beat, . dotted, _ eighth, = sixteenth, 0 rest, ｜ barline; start with 1=D 4/4 q=72 if you like.|写真やPDFの楽譜（数字譜・五線譜）を取り込むと、AIが二胡の旋律を認識して二胡の音で演奏し、きれいなPDFにもできます。下で数字譜を入力・修正することもできます：1–7 が音、' 1オクターブ上、, 下、# シャープ、- 1拍延長、. 付点、_ 8分、= 16分、0 休符、｜小節線。先頭に 1=D 4/4 q=72 と書けます。
+impFrom|從第|From page|開始ページ
+impTo|到第|to|終了ページ
+impTot|共 {n} 頁|{n} pages|全 {n} ページ
+impAi|AI 辨識並演奏|Recognize with AI and play|AIで認識して演奏
+impClean|轉成清晰 PDF|Save clean PDF|きれいなPDFに
+impPrint|匯出電子譜 PDF|Export score PDF|電子譜をPDFに
+impKey|AI 辨識金鑰（Anthropic API Key）|AI key (Anthropic API key)|AI認識キー（Anthropic API Key）
+impKeyD|金鑰只存在這台裝置，辨識時直接傳給 Anthropic。每次辨識會依頁數計費。|The key stays on this device and is sent only to Anthropic. Each recognition is billed by pages.|キーはこの端末にのみ保存され、Anthropic にだけ送られます。認識はページ数に応じて課金されます。
+impNoKey|請先在下方輸入 AI 辨識金鑰|Enter your AI key below first|先に下でAI認識キーを入力してください
+impBadKey|金鑰無效，請檢查後再試|The key was rejected. Please check it.|キーが無効です。確認してください
+impBusy|目前使用量已滿，請稍後再試|Rate limited. Try again shortly.|混雑しています。しばらくして再試行してください
+impRefuse|AI 無法處理這份內容|The AI could not process this content|AIはこの内容を処理できませんでした
+impLong|樂譜太長，請減少頁數再試|Too long. Pick fewer pages.|長すぎます。ページ数を減らしてください
+impLoad|正在讀取檔案…|Reading file…|ファイルを読み込み中…
+impWork|正在辨識第 {a}–{b} 頁…|Recognizing pages {a}–{b}…|{a}–{b} ページを認識中…
+impDone|辨識完成：{n} 小節、{k} 個音，正在用二胡演奏。可在下方簡譜修改後按「用這份譜練習」。|Done: {n} bars, {k} notes. Playing on erhu now. Edit the notation below and tap "Practice this score" to fix anything.|完了：{n} 小節、{k} 音。二胡で演奏中です。下の数字譜を直して「この譜で練習」を押せます。
+impNone|這幾頁沒有找到二胡旋律|No erhu melody found on these pages|このページに二胡の旋律が見つかりません
+impFail|處理失敗：{e}|Failed: {e}|失敗しました：{e}
+impNoScore|請先選擇照片或 PDF|Choose a photo or PDF first|先に写真かPDFを選んでください
+impMk|正在產生 PDF…|Making PDF…|PDFを作成中…
+impSaved|已下載清晰 PDF|Clean PDF downloaded|きれいなPDFを保存しました
+impLib|我匯入的樂譜|My imported scores|取り込んだ楽譜
+impUntitled|匯入的樂譜|Imported score|取り込んだ楽譜
+impPart|二胡|Erhu|二胡
+impBtn|選擇照片或 PDF|Choose photos or PDF|写真・PDFを選ぶ
 useTxt|用這份譜練習|Practice this score|この譜で練習
 skip|略過|Skip|スキップ
 next|下一步|Next|次へ
@@ -1828,15 +1866,34 @@ function gen(){
 function meas(sc){
  if(!sc.M){const B=sc.B||4;sc.M=Array.from({length:sc.bars},(_,b)=>({n:B,d:4,g:Array(B).fill(1),st:b*B,len:B}))}
  const N=sc.notes;N.forEach((n,i)=>{if(n.tie||n.r)return;let l=n.d;for(let j=i+1;j<N.length&&N[j].tie;j++)l+=N[j].d;n.len=l});return sc}
+/* 簡譜文字解析：可選標頭 1=D 4/4 q=72；｜ 小節線；後綴 - 延長一拍、_ 減半、= 減半兩次、. 附點、/3 三連音；^ 開頭 = 與前一音連線 */
+const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function keyPc(k){const m=/^([#b♯♭]?)([A-Ga-g])([#b♯♭]?)$/.exec(String(k||'').trim());if(!m)return null;const a=(m[1]||m[3]),s=a==='#'||a==='♯'?1:a==='b'||a==='♭'?-1:0;return ((PC[m[2].toUpperCase()]+s)%12+12)%12}
+const keyName=k=>{const m=/^([#b♯♭]?)([A-Ga-g])([#b♯♭]?)$/.exec(String(k||'').trim());if(!m)return 'D';const a=(m[1]||m[3]).replace('♯','#').replace('♭','b');return m[2].toUpperCase()+a};
+function jDur(s,tri){let d=1;const u=(s.match(/_/g)||[]).length+2*(s.match(/=/g)||[]).length;d/=Math.pow(2,u);if(s.includes('.'))d*=1.5;d+=(s.match(/-/g)||[]).length;if(tri)d*=2/3;return d}
 function parseJ(txt){
- const o=O(),ref=jRef(o),mp=MOD.maj,sig=SIG[o.time]?o.time:'4/4',g=SIG[sig],len=g.reduce((a,c)=>a+c,0),[sn,sd]=sig.split('/').map(Number),notes=[];let t=0;
- txt.split(/\s+/).forEach(k=>{const m=/^([#b]?)([0-7])([',]*)([-._=]*)$/.exec(k);if(!m)return;
-  const d=m[4].includes('-')?1+m[4].split('-').length-1:m[4].includes('.')?1.5:(m[4].includes('=')||m[4].includes('__'))?.25:m[4].includes('_')?.5:1;
-  if(m[2]==='0')notes.push({m:notes.length?notes[notes.length-1].m:ref,d,t,bar:Math.floor(t/len+1e-9),r:1});else notes.push({m:ref+mp[m[2]-1]+(m[1]==='#'?1:m[1]==='b'?-1:0)+12*(m[3].split("'").length-m[3].split(',').length),d,t,bar:Math.floor(t/len+1e-9)});t+=d});
- if(!notes.length)return null;const bars=Math.ceil(t/len-1e-9);
- return meas({...o,time:sig,r:{...o.r},notes,bars,dyn:Array(bars).fill('mf'),B:g.length,M:Array.from({length:bars},(_,b)=>({n:sn,d:sd,g,st:b*len,len}))})}
+ const o=O(),tk=String(txt||'').replace(/[｜]/g,'|').replace(/\|/g,' | ').split(/\s+/).filter(Boolean),mp=MOD.maj,notes=[],M=[],useBars=tk.includes('|');let ref=jRef(o),sig=SIG[o.time]?o.time:'4/4',tempo=null,key=null;
+ const sg=x=>{const[n,d]=x.split('/').map(Number);return{n,d,len:n*4/d,g:SIG[x]||(d===8&&n%3===0?Array(n/3).fill(1.5):Array(Math.max(1,Math.round(n*4/d))).fill(1))}};
+ let t=0,bs=0,cur=sg(sig);const close=()=>{if(t-bs<1e-9)return;M.push({n:cur.n,d:cur.d,g:cur.g,st:bs,len:t-bs});bs=t},fill=()=>{while(t-bs>=cur.len-1e-9){M.push({n:cur.n,d:cur.d,g:cur.g,st:bs,len:cur.len});bs+=cur.len}};
+ tk.forEach(k=>{let m;if((m=/^1=(.+)$/.exec(k))&&keyPc(m[1])!=null){key=keyName(m[1]);ref=60+keyPc(key);return}
+  if(/^\d+\/\d+$/.test(k)){if(t-bs<1e-9)cur=sg(k);if(!notes.length)sig=k;return}if((m=/^(?:q|♩)=(\d+)$/i.exec(k))){tempo=+m[1];return}
+  if(k==='|'){if(useBars)close();return}m=/^(\^?)([#b]?)([0-7])([',]*)([-._=]*)(\/3)?$/.exec(k);if(!m)return;const d=jDur(m[5],m[6]),pv=notes[notes.length-1],b=M.length;
+  if(m[3]==='0')notes.push({m:pv?pv.m:ref,d,t,bar:b,r:1});
+  else{const n={m:ref+mp[m[3]-1]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(m[4].split("'").length-m[4].split(',').length),d,t,bar:b};if(m[1]&&pv&&!pv.r&&pv.m===n.m)n.tie=1;notes.push(n)}t+=d;if(!useBars)fill()});
+ if(!notes.length)return null;if(t-bs>1e-9){if(useBars)close();else{M.push({n:cur.n,d:cur.d,g:cur.g,st:bs,len:cur.len})}}
+ if(!useBars)notes.forEach(n=>{n.bar=M.findIndex(x=>n.t<x.st+x.len-1e-9)});
+ const sc={...o,time:sig,r:{...o.r},notes,bars:M.length,dyn:Array(M.length).fill('mf'),B:M[0].g.length,M};
+ if(key){sc.key=key;sc.ref=ref;sc.mode='maj';sc.tonal=1;sc.flat=key.includes('b')||key==='F'}if(tempo)sc.tempo=tempo;return meas(sc)}
+/* 樂譜 → 可編輯的簡譜文字 */
+function jTok(d){let tri='';if(Math.abs(d*16-Math.round(d*16))>.02&&Math.abs(d*24-Math.round(d*24))<.02){d*=1.5;tri='/3'}
+ if(d>=1){const w=Math.floor(d+1e-6),f=d-w;if(Math.abs(f-.5)<.02&&w===1)return '.'+tri;return '-'.repeat(Math.max(0,Math.round(d)-1))+tri}
+ for(const[v,s]of[[.75,'_.'],[.5,'_'],[.375,'=.'],[.25,'='],[.125,'=_']])if(Math.abs(d-v)<.02)return s+tri;return '='+tri}
+function toJ(sc){meas(sc);const ref=jRef(sc),deg=['1','#1','2','#2','3','4','#4','5','#5','6','#6','7'],M0=sc.M[0];
+ let out=`1=${sc.ref!=null&&sc.key?sc.key:KN[(ref%12+12)%12].replace('♭','b').replace('♯','#')} ${M0.n}/${M0.d} q=${Math.round(sc.tempo||O().tempo)}\n`;
+ const lines=[];sc.M.forEach((Mb,b)=>{const pm=sc.M[b-1],ts=(pm&&(pm.n!==Mb.n||pm.d!==Mb.d)?[Mb.n+'/'+Mb.d]:[]).concat(sc.notes.filter(n=>n.bar===b).map(n=>{if(n.r)return '0'+jTok(n.d);const r=n.m-ref,o=Math.floor(r/12),s=deg[((r%12)+12)%12];return (n.tie?'^':'')+s+(o>0?"'".repeat(o):",".repeat(-o))+jTok(n.d)}));lines.push(ts.join(' '))});
+ for(let i=0;i<lines.length;i+=4)out+=lines.slice(i,i+4).join(' | ')+' |\n';return out.trim()}
 const LETs=[0,0,1,1,2,3,3,4,4,5,5,6],LETf=[0,1,1,2,2,3,4,4,5,5,6,6],BLK=[1,3,6,8,10],CLEF={treble:{bot:30,sh:0},alto:{bot:24,sh:1},bass:{bot:18,sh:2}};
-const useFlat=sc=>!!sc.tonal&&((sc.mode==='min'&&'DGCF'.includes(sc.key))||(sc.mode!=='min'&&sc.key==='F'));
+const useFlat=sc=>sc.flat!=null?!!sc.flat:!!sc.tonal&&((sc.mode==='min'&&'DGCF'.includes(sc.key))||(sc.mode!=='min'&&sc.key==='F'));
 const spell=(m,flat)=>{const pc=((m%12)+12)%12,b=BLK.includes(pc);return{dn:(Math.floor(m/12)-1)*7+(flat?LETf:LETs)[pc],acc:b?(flat?-1:1):0}};
 function clefSvg(type,x,y0,s){
  if(type==='bass')return `<g fill="currentColor" stroke="currentColor"><circle cx="${x+5}" cy="${y0+s}" r="2.7" stroke="none"/><path d="M${x+3} ${y0+s}c0 -8 14 -9 15 1c1 10 -8 17 -16 21" fill="none" stroke-width="2.3" stroke-linecap="round"/><circle cx="${x+24}" cy="${y0+s/2}" r="1.6" stroke="none"/><circle cx="${x+24}" cy="${y0+1.5*s}" r="1.6" stroke="none"/></g><text x="${x+8}" y="${y0-5}" font-size="8" fill="currentColor">15</text>`;
@@ -1888,11 +1945,11 @@ function staff(sc){meas(sc);
    ties+=q.k===p.k?arc(q.x+3,x-3,y):arc(q.x+3,W-8,q.y)+arc(X0-2,x-3,y)}});
  return h+`<g stroke="currentColor" fill="none" stroke-linecap="butt">${beams}</g><g stroke="currentColor" fill="none" stroke-width="1.4">${ties}</g></svg>`}
 const KN=['C','♭D','D','♭E','E','F','♯F','G','♭A','A','♭B','B'];
-function jRef(sc){return 60+TON[sc.key]+(sc.mode==='min'?3:0)}
+function jRef(sc){return sc.ref!=null?sc.ref:60+TON[sc.key]+(sc.mode==='min'?3:0)}
 function jian(sc){meas(sc);
  const ref=jRef(sc),N=sc.notes,M0=sc.M[0];
- const cell=(i,n)=>{if(n.r)return `<span class="jc rs ${n.d===.25?'u1 u2':n.d===.5?'u1':''}" data-i="${i}"><span class="hi"></span><span class="d">0</span><span class="ul"></span><span class="lo"></span></span>`;const o=Math.floor((n.m-ref)/12),sm=((n.m-ref)%12+12)%12,g=JP[sm],acc=g.length>1?g[0]:'',dg=g.slice(-1),
-   u=n.d===.25?'u1 u2':(n.d===.5||n.d===.75)?'u1':'',dot=(n.d===1.5||n.d===.75)?'<span class="dt">·</span>':'';
+ const cell=(i,n)=>{if(n.r)return `<span class="jc rs ${(n.d<.3||Math.abs(n.d-.375)<.01)?'u1 u2':n.d<1?'u1':''}" data-i="${i}"><span class="hi"></span><span class="d">0</span><span class="ul"></span><span class="lo"></span></span>`;const o=Math.floor((n.m-ref)/12),sm=((n.m-ref)%12+12)%12,g=JP[sm],acc=g.length>1?g[0]:'',dg=g.slice(-1),
+   u=(n.d<.3||Math.abs(n.d-.375)<.01)?'u1 u2':n.d<1?'u1':'',dot=(n.d===1.5||n.d===.75||n.d===.375)?'<span class="dt">·</span>':'';
   return `<span class="jc nt ${u}${n.tie?' tie':''}" data-i="${i}"><span class="hi">${o>0?'•'.repeat(o):''}</span><span class="d">${acc?`<small>${acc}</small>`:''}${dg}${dot}</span><span class="ul"></span><span class="lo">${o<0?'•'.repeat(-o):''}</span></span>`};
  const dash='<span class="jc dash"><span class="hi"></span><span class="d">–</span><span class="ul"></span><span class="lo"></span></span>';
  let h=`<div class="jh"><span>1=${KN[(ref%12+12)%12]}</span><span>${M0.n}/${M0.d}</span>${sc.mode==='min'?`<span class="mut">${sc.key} ${t('mMin')}</span>`:''}</div><div class="jg">`;
@@ -2028,9 +2085,109 @@ $('#d_tempo').oninput=e=>{O().tempo=+e.target.value;if(SC&&!(P&&P.on))SC.tempo=O
 $('#dGen').onclick=regen;$('#dGo').onclick=startDrill;$('#dDemo').onclick=demo;
 $('#hist').onclick=e=>{const d=e.target.closest('[data-d]'),h=e.target.closest('[data-h]'),H=getH();
  if(d){setH(H.filter(x=>x.id!==+d.dataset.d));histUI();return}
- if(h){const x=H.find(y=>y.id===+h.dataset.h);if(x){if(P&&P.on)stopDrill();SC=meas(x.sc);LR=null;const o=O();Object.assign(o,{key:x.sc.key,mode:x.sc.mode,time:x.sc.time,tonal:x.sc.tonal,bars:x.sc.bars,tempo:x.sc.tempo,r:{...o.r,...x.sc.r},ties:x.sc.ties||0,level:x.sc.level||o.level});save();syncD();show();$('#rep').hidden=true;live(t('ready'));$('main').scrollTop=0}}};
+ if(h){const x=H.find(y=>y.id===+h.dataset.h);if(x){if(P&&P.on)stopDrill();SC=meas(x.sc);LR=null;const o=O();Object.assign(o,{key:TON[x.sc.key]!=null?x.sc.key:o.key,mode:x.sc.mode,time:x.sc.time,tonal:x.sc.tonal,bars:x.sc.bars,tempo:x.sc.tempo,r:{...o.r,...x.sc.r},ties:x.sc.ties||0,level:x.sc.level||o.level});save();syncD();show();$('#rep').hidden=true;live(t('ready'));$('main').scrollTop=0}}};
 $('#hClr').onclick=()=>{setH([]);histUI()};
-$('#imgIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#refImg').src=r.result;$('#refImg').hidden=false};r.readAsDataURL(f)};
+/* ---- 樂譜匯入：照片 / PDF → AI 辨識二胡旋律 → 二胡音色演奏；清晰化或電子譜匯出 PDF ---- */
+const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.7.284',JSPDF='https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js',ASDK='https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.9.0/+esm',OMR_MODEL='claude-opus-5-5',OMR_CHUNK=3,OMR_MAXP=24;
+const IMP={pages:[],pdf:null,name:'',busy:0};
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const impSt=(x,bad)=>{const e=$('#impSt');e.textContent=x||'';e.hidden=!x;e.classList.toggle('bad',!!bad)};
+let _pdfjs=null;async function pdfLib(){if(!_pdfjs){const m=await import(PDFJS+'/build/pdf.min.mjs');m.GlobalWorkerOptions.workerSrc=PDFJS+'/build/pdf.worker.min.mjs';_pdfjs=m}return _pdfjs}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load '+src));document.head.appendChild(s)})}
+function fitCanvas(src,w,h,max){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);return c}
+function imgCanvas(f,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=fitCanvas(im,im.naturalWidth,im.naturalHeight,max);URL.revokeObjectURL(u);res(c)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('image'))};im.src=u})}
+async function pageCanvas(p,max=2000){if(p.c&&p.max>=max)return p.c;if(p.f){p.c=await imgCanvas(p.f,max)}else{const pg=await IMP.pdf.getPage(p.i),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:max/Math.max(v0.width,v0.height)}),c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvas:c,canvasContext:g,viewport:v}).promise;p.c=c}p.max=max;return p.c}
+function impRange(){const n=IMP.pages.length,a=Math.max(1,Math.min(n,+$('#impFrom').value||1)),b=Math.max(a,Math.min(n,+$('#impTo').value||n));return [a,b]}
+async function impPreview(){const [a]=impRange(),p=IMP.pages[a-1];if(!p)return;try{const c=await pageCanvas(p,1200);$('#refImg').src=c.toDataURL('image/jpeg',.8);$('#refImg').hidden=false}catch(e){}}
+async function impFiles(fs){fs=[...fs];if(!fs.length)return;IMP.pages=[];IMP.pdf=null;impSt(t('impLoad'));
+ try{for(const f of fs){if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const L=await pdfLib(),pdf=await L.getDocument({data:new Uint8Array(await f.arrayBuffer()),cMapUrl:PDFJS+'/cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS+'/standard_fonts/'}).promise;IMP.pdf=pdf;for(let i=1;i<=pdf.numPages;i++)IMP.pages.push({i});IMP.name=f.name;break}
+   else if(/^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name)){IMP.pages.push({f});IMP.name=IMP.name||f.name}}}
+ catch(e){impSt(t('impFail').replace('{e}',e.message||e),1);return}
+ const n=IMP.pages.length;if(!n){impSt(t('impNoScore'),1);return}
+ IMP.title=(IMP.name||'').replace(/\.[a-z0-9]+$/i,'');$('#impFrom').max=$('#impTo').max=n;$('#impFrom').value=1;$('#impTo').value=Math.min(n,IMP.pdf?OMR_CHUNK:n);
+ $('#impRng').hidden=n<2;$('#impTot').textContent=t('impTot').replace('{n}',n);$('#impAct').hidden=false;impSt('');impPreview()}
+/* 照片清晰化：灰階 + 區域自適應二值化，去掉陰影與紙張底色 */
+function cleanCanvas(src){const W=src.width,H=src.height,d=src.getContext('2d').getImageData(0,0,W,H),p=d.data,gy=new Float32Array(W*H),I=new Float64Array((W+1)*(H+1));
+ for(let i=0,j=0;i<gy.length;i++,j+=4)gy[i]=.299*p[j]+.587*p[j+1]+.114*p[j+2];
+ for(let y=0;y<H;y++){let s=0;for(let x=0;x<W;x++){s+=gy[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+s}}
+ const r=Math.max(8,Math.round(Math.max(W,H)/70));
+ for(let y=0;y<H;y++){const y0=Math.max(0,y-r),y1=Math.min(H,y+r+1);for(let x=0;x<W;x++){const x0=Math.max(0,x-r),x1=Math.min(W,x+r+1),m=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((x1-x0)*(y1-y0)),v=gy[y*W+x],o=(v<m*.86&&v<215)?0:255,j=(y*W+x)*4;p[j]=p[j+1]=p[j+2]=o;p[j+3]=255}}
+ const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').putImageData(d,0,0);return c}
+async function impCleanPdf(){if(!IMP.pages.length||IMP.busy)return;IMP.busy=1;const [a,b]=impRange();
+ try{impSt(t('impMk'));if(!window.jspdf)await loadScript(JSPDF);const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',compress:true});
+  for(let i=a;i<=b;i++){impSt(t('impMk')+` ${i-a+1}/${b-a+1}`);const p=IMP.pages[i-1],c0=await pageCanvas(p,2400),c=p.f?cleanCanvas(c0):c0,k=Math.min(190/c.width,277/c.height),w=c.width*k,h=c.height*k;
+   if(i>a)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.88),'JPEG',(210-w)/2,(297-h)/2,w,h);await new Promise(r=>setTimeout(r,0))}
+  doc.save((IMP.title||'score')+'-clean.pdf');impSt(t('impSaved'))}
+ catch(e){impSt(t('impFail').replace('{e}',e.message||e),1)}IMP.busy=0}
+/* 電子譜：把辨識好的樂譜（五線譜或簡譜，依設定）排成可列印頁，存成 PDF */
+function impPrint(){if(!SC){impSt(t('impNoScore'),1);return}let w=$('#prt');if(!w){w=document.createElement('div');w.id='prt';document.body.appendChild(w)}
+ const tempo=Math.round(SC.tempo||O().tempo);w.innerHTML=`<h1>${esc(SC.title||t('impUntitled'))}</h1><p class="pm">${esc(t('impPart'))} · ♩=${tempo}</p><div class="sc">${O().nt==='staff'?staff(SC):jian(SC)}</div><p class="pf">AI 二胡老師</p>`;
+ document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){}setTimeout(done,1500)},60)}
+/* AI 辨識（Claude 視覺）：回傳二胡聲部的音高與拍數 */
+const OMR_SCHEMA={type:'object',additionalProperties:false,required:['title','tonic','mode','tempo','time','notation','measures','notes_for_user'],properties:{
+ title:{type:'string'},tonic:{type:'string'},mode:{type:'string',enum:['maj','min']},tempo:{type:'number'},time:{type:'string'},notation:{type:'string',enum:['jianpu','staff','other']},
+ measures:{type:'array',items:{type:'object',additionalProperties:false,required:['time','notes'],properties:{time:{type:'string'},notes:{type:'array',items:{type:'object',additionalProperties:false,required:['pitch','beats','tie'],properties:{pitch:{type:'string'},beats:{type:'number'},tie:{type:'boolean'}}}}}}},
+ notes_for_user:{type:'string'}}};
+const OMR_SYS=`You transcribe printed or handwritten music scores for an erhu practice app (optical music recognition).
+You receive images of score pages in reading order. Transcribe ONLY the erhu part (二胡), or the single solo melody line if no part is labeled. Ignore piano or other accompaniment staves, lyrics, chord symbols, fingerings and bowing marks.
+Numbered notation (簡譜/jianpu): convert to absolute pitch from the "1=X" key (1 is X in the octave from middle C, so with 1=D, 1 = D4, 5 = A4, 5 with a dot below = A3, 1 with a dot above = D5). Each underline halves the duration, a dash after a note adds one beat, a dot after a note makes it dotted, 0 is a rest.
+Staff notation: read clef, key signature and accidentals (an accidental lasts until the barline). The erhu sounds as written.
+Output rules:
+- pitch: scientific pitch name with # or b, e.g. "D4", "F#4", "Bb5"; or "rest".
+- beats: duration in quarter-note beats (eighth 0.5, dotted quarter 1.5, sixteenth 0.25, eighth-note triplet 0.333). A whole-measure rest is one rest lasting the whole measure.
+- tie: true only when the note is tied from the previous note of the same pitch.
+- Skip grace notes and ornaments; write repeats once as printed, do not expand them.
+- Every measure's beats should add up to its time signature, except pickup measures.
+- time: time signature in effect for that measure, like "4/4".
+- tonic: the major key as a note name ("D", "Bb", "F#"); for jianpu use the "1=" value. mode: "maj" unless the music is clearly minor.
+- tempo: quarter-note BPM from the tempo marking, or a typical tempo for the marking if only a word is given (e.g. Lento 60, Andante 76, Allegro 120). Use 72 if nothing is marked.
+- Skip pages without erhu music (covers, text). If you cannot read part of the page, transcribe what you can.
+- notes_for_user: one short sentence in Traditional Chinese about anything uncertain, or "" if nothing.`;
+async function omrClient(){const key=lsGet('erhu_ak','').trim();if(!key)throw new Error(t('impNoKey'));const m=await import(ASDK),A=m.default||m.Anthropic;return new A({apiKey:key,dangerouslyAllowBrowser:true})}
+async function omrChunk(cl,imgs,ctxNote){const content=imgs.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}}));
+ content.push({type:'text',text:(ctxNote?ctxNote+'\n':'')+'Transcribe the erhu part on these pages into the JSON format.'});
+ const stream=cl.beta.messages.stream({model:OMR_MODEL,max_tokens:64000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',output_config:{effort:'high',format:{type:'json_schema',schema:OMR_SCHEMA}},system:OMR_SYS,messages:[{role:'user',content}]});
+ const msg=await stream.finalMessage();
+ if(msg.stop_reason==='refusal')throw new Error(t('impRefuse'));if(msg.stop_reason==='max_tokens')throw new Error(t('impLong'));
+ const txt=msg.content.filter(b=>b.type==='text').map(b=>b.text).join('');return JSON.parse(txt)}
+function pitchM(p){const m=/^([A-Ga-g])([#♯b♭]*)(-?\d)$/.exec(String(p||'').trim());if(!m)return null;let a=0;for(const ch of m[2])a+=ch==='#'||ch==='♯'?1:-1;return 12*(+m[3]+1)+PC[m[1].toUpperCase()]+a}
+function omrSC(R,title){const o=O(),notes=[],M=[];let t=0,ts0=null;const tonic=keyPc(R.tonic)!=null?keyName(R.tonic):'D',ref=60+keyPc(tonic);
+ (R.measures||[]).forEach(ms=>{const tsx=/^(\d+)\/(\d+)$/.test(ms.time||'')?ms.time:(M.length?M[M.length-1].n+'/'+M[M.length-1].d:(/^(\d+)\/(\d+)$/.test(R.time||'')?R.time:'4/4')),[n,d]=tsx.split('/').map(Number),exp=n*4/d,b=M.length,st=t;ts0=ts0||tsx;
+  (ms.notes||[]).forEach(x=>{let du=+x.beats;if(!(du>0)||du>32)return;if(Math.abs(du*3-Math.round(du*3))<.03&&Math.abs(du*4-Math.round(du*4))>.03)du=Math.round(du*3)/3;else du=Math.round(du*16)/16;if(!du)return;
+   const pv=notes[notes.length-1],m=/^rest$/i.test(String(x.pitch).trim())?null:pitchM(x.pitch);
+   if(m==null)notes.push({m:pv?pv.m:ref,d:du,t,bar:b,r:1});else{const q={m,d:du,t,bar:b};if(x.tie&&pv&&!pv.r&&pv.m===m)q.tie=1;notes.push(q)}t+=du});
+  if(t-st<1e-6){notes.push({m:notes.length?notes[notes.length-1].m:ref,d:exp,t,bar:b,r:1});t+=exp}
+  M.push({n,d,g:SIG[tsx]||(d===8&&n%3===0?Array(n/3).fill(1.5):Array(Math.max(1,Math.round(exp))).fill(1)),st,len:t-st})});
+ if(!notes.some(n=>!n.r))return null;
+ const tempo=Math.max(30,Math.min(220,Math.round(+R.tempo||72)));
+ return meas({...o,r:{...o.r},key:tonic,ref,flat:tonic.includes('b')||tonic==='F',mode:R.mode==='min'?'min':'maj',tonal:1,time:ts0||'4/4',notes,bars:M.length,dyn:Array(M.length).fill(''),B:M[0].g.length,M,tempo,title:(R.title||'').trim()||title||t('impUntitled'),src:'omr'})}
+function mergeOmr(A,B){if(!A)return B;if(!B)return A;return {...A,title:A.title||B.title,measures:[...A.measures,...B.measures],notes_for_user:[A.notes_for_user,B.notes_for_user].filter(Boolean).join(' ')}}
+async function impAi(){if(!IMP.pages.length||IMP.busy)return;const a0=ctx();if(a0.state==='suspended')a0.resume();
+ if(!lsGet('erhu_ak','').trim()){impSt(t('impNoKey'),1);$('#akIn').focus();return}
+ let [a,b]=impRange();if(b-a+1>OMR_MAXP){b=a+OMR_MAXP-1;$('#impTo').value=b}
+ IMP.busy=1;$('#impAi').disabled=true;const t0=Date.now();let R=null,cur='';const tick=setInterval(()=>impSt(cur+' '+Math.round((Date.now()-t0)/1000)+' s'),1000);
+ try{const cl=await omrClient();
+  for(let s=a;s<=b;s+=OMR_CHUNK){const e=Math.min(b,s+OMR_CHUNK-1);cur=t('impWork').replace('{a}',s).replace('{b}',e);impSt(cur);const imgs=[];
+   for(let i=s;i<=e;i++){const c=await pageCanvas(IMP.pages[i-1],2000);imgs.push(c.toDataURL('image/jpeg',.9).split(',')[1])}
+   const note=R?`These pages continue the same piece after measure ${R.measures.length} (key ${R.tonic}, time ${R.measures[R.measures.length-1].time}, tempo ${R.tempo}). Start with the first measure on these pages.`:'';
+   R=mergeOmr(R,await omrChunk(cl,imgs,note))}
+  clearInterval(tick);const sc=R&&omrSC(R,IMP.title);if(!sc){impSt(t('impNone'),1);return}
+  if(P&&P.on)stopDrill();stopDemo();SC=sc;LR=null;show();$('#rep').hidden=true;$('#txtIn').value=toJ(sc);libAdd(sc);
+  const k=sc.notes.filter(n=>!n.r&&!n.tie).length;impSt(t('impDone').replace('{n}',sc.bars).replace('{k}',k)+(R.notes_for_user?'\n'+R.notes_for_user:''));live(t('ready'));
+  try{$('#score').closest('.card').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}demo()}
+ catch(e){clearInterval(tick);console.error(e);const st=e&&e.status;impSt(t('impFail').replace('{e}',st===401?t('impBadKey'):st===429?t('impBusy'):(e.message||String(e))),1)}
+ finally{clearInterval(tick);IMP.busy=0;$('#impAi').disabled=false}}
+/* 我匯入的樂譜（存在這台裝置） */
+const libGet=()=>{try{return JSON.parse(lsGet('erhu_lib','[]'))}catch(e){return[]}},libSet=L=>{let x=L;while(x.length){try{localStorage.setItem('erhu_lib',JSON.stringify(x));break}catch(e){x=x.slice(0,-1)}}};
+function libAdd(sc){libSet([{id:Date.now(),title:sc.title,sc},...libGet()].slice(0,12));libUI()}
+function libUI(){const L=libGet();$('#impLibL').hidden=$('#impLib').hidden=!L.length;$('#impLib').innerHTML=L.map(x=>`<div class="li" data-l="${x.id}" style="cursor:pointer"><span class="t"><b>${esc(x.title||t('impUntitled'))}</b><br><span class="mut" style="font-size:.8125rem">${new Date(x.id).toLocaleDateString(S.lang)} · ${x.sc.bars} ${t('bar')}</span></span><button class="x" data-ld="${x.id}" aria-label="delete">×</button></div>`).join('')}
+$('#impLib').onclick=e=>{const d=e.target.closest('[data-ld]'),h=e.target.closest('[data-l]');if(d){libSet(libGet().filter(x=>x.id!==+d.dataset.ld));libUI();return}
+ if(h){const x=libGet().find(y=>y.id===+h.dataset.l);if(x){if(P&&P.on)stopDrill();stopDemo();SC=meas(x.sc);LR=null;show();$('#rep').hidden=true;$('#txtIn').value=toJ(SC);live(t('ready'));try{$('#score').closest('.card').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}}};
+$('#imgIn').onchange=e=>{impFiles(e.target.files);e.target.value=''};
+$('#impFrom').onchange=$('#impTo').onchange=()=>{const [a,b]=impRange();$('#impFrom').value=a;$('#impTo').value=b;impPreview()};
+$('#impAi').onclick=impAi;$('#impClean').onclick=impCleanPdf;$('#impPrint').onclick=impPrint;
+$('#akIn').value=lsGet('erhu_ak','');$('#akIn').onchange=e=>lsSet('erhu_ak',e.target.value.trim()||null);
+libUI();
 $('#useTxt').onclick=()=>{const sc=parseJ($('#txtIn').value);if(!sc)return;if(P&&P.on)stopDrill();SC=sc;LR=null;show();$('#rep').hidden=true;live(t('ready'));$('main').scrollTop=0};
 
 /* ---- onboarding, help, profile, settings ---- */
