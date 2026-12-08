@@ -892,7 +892,7 @@ tcRole_student|術科學生|Music student|音楽専攻生
 tcRole_senior|樂齡學習者|Senior learner|シニア学習者
 tcRole_free|自由練習|Free practice|自由練習
 tcBars|（第 {b} 小節）| (bars {b})|（{b} 小節目）
-tcHiB|完成了，很棒！整體 {s} 分。老師聽到 {n} 個可以更好的地方：|You made it to the end — well done! Overall {s}. Here’s what to improve next:|最後まで弾けました！総合 {s} 点。次に良くできるところ：
+tcHiB|完成了，很棒！整體 {s} 分。這次只要先練好一個重點：|You made it to the end — well done! Overall {s}. Focus on just one thing next:|最後まで弾けました！総合 {s} 点。次はひとつだけ集中しましょう：
 tcHiS|總評 {s} 分（音準 {p}%、節奏 {r}%、力度 {d}）。以下依嚴重程度排列：|Overall {s} (pitch {p}%, rhythm {r}%, dynamics {d}). Issues, most serious first:|総合 {s} 点（音程 {p}%、リズム {r}%、強弱 {d}）。重要な順に：
 tcHiE|練得很用心，{s} 分！今天只要注意一件事：|Lovely effort — {s}! Just one thing to work on today:|よく頑張りました、{s} 点！今日はひとつだけ気をつけましょう：
 tcHiF|{s} 分 · 音準 {p}% · 節奏 {r}% · 力度 {d}|{s} · pitch {p}% · rhythm {r}% · dynamics {d}|{s} 点 · 音程 {p}% · リズム {r}% · 強弱 {d}
@@ -3951,7 +3951,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-et]');if(b
 const ETSPD=[1,.75,.5];
 function etLoadSC(){const e=ETD&&ETD.find(x=>x.id===PL.et);if(!e)return;if(P&&P.on)stopDrill();stopDemo();SC=etSC(e,Math.round(e.tempo*ETSPD[PL.slow||0]));LR=null;syncD();show();$('#rep').hidden=true;live(t('ready'))}
 function openEtude(id,auto){etLoad().then(()=>{const e=ETD&&ETD.find(x=>x.id===id);if(!e)return;if(LS&&LS.tool)lbHide();
- PL={et:id,slow:PL&&PL.et===id?PL.slow:(S.role==='senior'||S.role==='beginner')&&e.tempo>90?1:0,lesson:0};const o=O();if(o.gClick==null)o.gClick=1;save();
+ PL={et:id,slow:PL&&PL.et===id?PL.slow:S.role==='senior'?(e.tempo>100?2:1):S.role==='beginner'&&e.tempo>90?1:0,lesson:0};const o=O();if(o.gClick==null)o.gClick=1;save();
  etLoadSC();view('play');if(auto)setTimeout(()=>{if($('#v-play').classList.contains('on')&&!(P&&P.on))startDrill()},450)})}
 function etPlUI(){const e=ETD&&ETD.find(x=>x.id===PL.et);if(!e)return;
  $('#plTitle').innerHTML=`<svg class="mstlogo" width="28" height="28" aria-hidden="true" style="margin:-.2rem .35rem 0 0"><use href="#i-mst"/></svg>${esc(etTitle(e))}`;
@@ -3998,7 +3998,7 @@ function etAnalyze(R){const N=SC.notes,spb=60/SC.tempo,A=[];N.forEach((n,i)=>{if
  if(A.length>=24){const h=Math.floor(A.length/2),ok=ids=>ids.filter(i=>{const j=judge(R,i);return j&&j.p&&j.r}).length/ids.length,a1=ok(A.slice(0,h)),a2=ok(A.slice(h));if(a1-a2>.2)I.push({k:'end',sev:1.2+(a1-a2)*3,b:[]})}
  return I.sort((a,b)=>b.sev-a.sev)}
 function etTeach(R,rs,c){const role=S.role||'free',I=etAnalyze(R),dyn=c==null?null:Math.max(0,Math.min(100,Math.round((c+.1)/.6*100))),
-  score=Math.round(rs.pitch*.45+rs.rhythm*.35+(dyn==null?(rs.pitch+rs.rhythm)/2:dyn)*.2),max={beginner:2,senior:1,free:1,student:6}[role]||2,L=I.slice(0,max),
+  score=Math.round(rs.pitch*.45+rs.rhythm*.35+(dyn==null?(rs.pitch+rs.rhythm)/2:dyn)*.2),max={beginner:1,senior:1,free:1,student:6}[role]||2,L=I.slice(0,max),
   det=role==='student'||S.detail==='detail',fill=(x,o)=>x.replace(/\{(c|ms|db|nm|dg|n)\}/g,(_,k)=>o[k]),
   bars=o=>o.b&&o.b.length?t('tcBars').replace('{b}',o.b.join(S.lang==='en'?', ':'、')):'',
   diag=o=>fill(t((det?'tcd_':'tc_')+o.k),o)+bars(o),fix=o=>fill(t((det?'tfd_':'tf_')+o.k),o),
