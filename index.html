@@ -3895,7 +3895,7 @@ const etFr=x=>Array.isArray(x)?x[0]/x[1]:x;
 const KSMAJ={'0':0,'1':7,'2':2,'3':9,'4':4,'5':11,'-1':5,'-2':10,'-3':3,'-4':8};
 const TECHK={fast:'eqFast',slow:'eqSlow',slur:'eqSlur',det:'eqDet',stac:'eqStac',acc:'eqAcc',tr:'eqTr',mo:'eqMo',gr:'eqGr',trip:'eqTrip',sext:'eqSext',chrom:'eqChrom',shift:'eqShift',mix:'eqMix',dyn:'eqDyn',tie:'eqTie',rest:'eqRest'};
 const TECHO=['fast','slow','slur','det','stac','acc','tr','mo','gr','trip','sext','chrom','shift','mix','dyn','tie','rest'];
-const etTitle=e=>t('etTitle').replace('{n}',e.no),etKey=e=>e.key+' '+t('etM_'+e.mode),etTech=e=>TECHO.filter(x=>e.tech.includes(x)).map(x=>t(TECHK[x]));
+const etTitle=e=>t('etTitle').replace('{n}',e.no),etKey=e=>e.key.replace(/^([A-G])b$/,'$1♭')+' '+t('etM_'+e.mode),etTech=e=>TECHO.filter(x=>e.tech.includes(x)).map(x=>t(TECHK[x]));
 const sdv=a=>{if(!a||!a.length)return 0;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)};
 const drift=a=>{if(!a||a.length<6)return 0;const k=Math.max(2,Math.floor(a.length/3));return med(a.slice(-k))-med(a.slice(0,k))};
 const upN=m=>{if(SC&&SC.ks!=null){const tp=KSMAJ[SC.ks]||0,sc=[0,2,4,5,7,9,11].map(x=>(x+tp)%12);for(const q of [1,2])if(sc.includes((m+q)%12))return m+q}return m+2};
@@ -3904,7 +3904,7 @@ function ksAcc(sc,dn){const K=sc.ks;if(!K)return 0;const L=((dn%7)+7)%7,ord=K>0?
 function ksSvg(sc,cf,y0,s){const K=sc.ks;if(!K)return'';const pos=(K>0?[38,35,39,36,33,37,34]:[34,37,33,36,32,35,31]).slice(0,Math.abs(K));
  return pos.map((d,q)=>{const dn=d-7*cf.sh,y=y0+4*s-(dn-cf.bot)*s/2;return `<text x="${37+q*7}" y="${y+4}" font-size="13" fill="currentColor">${K>0?'♯':'♭'}</text>`}).join('')}
 function etSC(e,tempo){
- const M=[];let st=0;e.meters.forEach(x=>{const g=SIG[x]||SIG['4/4'],[n,d]=x.split('/').map(Number),len=g.reduce((a,c)=>a+c,0);M.push({n,d,g,st,len});st+=len});
+ const M=[];let st=0;e.meters.forEach(x=>{const g=SIG[x]||(x==='12/8'?[1.5,1.5,1.5,1.5]:SIG['4/4']),[n,d]=x.split('/').map(Number),len=g.reduce((a,c)=>a+c,0);M.push({n,d,g,st,len});st+=len});
  let cum=0,b=0,pm=69;
  const notes=e.notes.map(r=>{const d=etFr(r[1]),t=Math.round(cum*960)/960;while(b<M.length-1&&t>=M[b+1].st-1e-6)b++;cum+=d;const a=r[3]||'';
   if(a==='r')return{m:pm,d,t,bar:b,r:1};pm=r[0];const n={m:r[0],d,t,bar:b,v:r[2]/127,a};if(a.includes('~'))n.tie=1;if(r[4])n.g=r[4];return n});

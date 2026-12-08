@@ -19,9 +19,9 @@ BRAND = '美斯特二胡老師'
 
 SCALES = {'maj': [0, 2, 4, 5, 7, 9, 11], 'min': [0, 2, 3, 5, 7, 8, 10],
           'dor': [0, 2, 3, 5, 7, 9, 10], 'mix': [0, 2, 4, 5, 7, 9, 10]}
-TONIC = {'C': 60, 'D': 62, 'E': 64, 'F': 65, 'G': 67, 'A': 69}
+TONIC = {'C': 60, 'D': 62, 'Eb': 63, 'E': 64, 'F': 65, 'G': 67, 'A': 69, 'Bb': 70}
 # 調號（升為正、降為負）：以調式的實際音階算出
-KS_MAJ = {'C': 0, 'G': 1, 'D': 2, 'A': 3, 'E': 4, 'F': -1}
+KS_MAJ = {'C': 0, 'G': 1, 'D': 2, 'A': 3, 'E': 4, 'F': -1, 'Bb': -2, 'Eb': -3}
 MODE_SHIFT = {'maj': 0, 'min': -3, 'dor': -2, 'mix': -1}
 MODE_ZH = {'maj': '大調', 'min': '小調', 'dor': '商調式', 'mix': '徵調式'}
 LOW = 62  # 內弦空弦 D4
@@ -43,7 +43,8 @@ CELLS = {
     'c_eee': [F(1, 2)] * 3, 'c_qe': [1, F(1, 2)], 'c_ssee': [F(1, 4), F(1, 4), F(1, 2), F(1, 2)],
     'c_6s': [F(1, 4)] * 6, 'c_rest': [-F(1, 4), F(1, 4), F(1, 4), F(1, 4), F(1, 2)], 'c_dq': [F(3, 2)],
 }
-SIG = {'2/4': [1, 1], '3/4': [1, 1, 1], '4/4': [1, 1, 1, 1], '3/8': [F(3, 2)], '6/8': [F(3, 2), F(3, 2)]}
+SIG = {'2/4': [1, 1], '3/4': [1, 1, 1], '4/4': [1, 1, 1, 1], '3/8': [F(3, 2)], '6/8': [F(3, 2), F(3, 2)],
+       '12/8': [F(3, 2)] * 4, '5/8': [1, F(3, 2)], '7/8': [1, 1, F(3, 2)]}  # 5/8＝2+3、7/8＝2+2+3
 
 # 十六分音型（音級位移），用於快速練習曲的「音型模進」
 FIGS = [[0, 1, 2, 3], [0, -1, -2, -3], [0, 1, 0, -1], [0, -1, 0, 1], [0, 2, 1, 3], [0, -2, -1, -3],
@@ -122,14 +123,21 @@ class Composer:
         rhy = self.p['rhy']
         out = []
         compound = g[0] == F(3, 2)
+        mixed = len(set(g)) > 1  # 5/8、7/8：單拍與附點拍混合
         if final:
             tot = sum(g)
+            if mixed:
+                return list(g)
+            if tot > 4:
+                return [F(3, 2)] * (len(g) - 2) + [3]
             fast = self.p['tempo'] >= 100 and not compound and tot <= 2
             if fast:
                 return [F(1, 2), -F(1, 2)] + [-1] * (int(tot) - 1)
             return [tot] if tot <= 4 else [tot]
         if cadence:
             tot = sum(g)
+            if mixed:
+                return [F(1, 2), F(1, 2)] + list(g[1:])
             if compound:
                 return [F(1, 2), F(1, 2), F(1, 2)] + [F(3, 2)] * (len(g) - 1) if len(g) > 1 else [F(3, 2)]
             if tot == 4:
@@ -140,12 +148,14 @@ class Composer:
         k = 0
         while k < len(g):
             beat = g[k]
-            if compound:
-                opts = {c: w for c, w in rhy.items() if c.startswith('c_')}
+            if beat == F(3, 2):
+                opts = {c: w for c, w in rhy.items() if c.startswith('c_')} or {'c_eee': 2, 'c_qe': 1}
                 out += CELLS[self.wchoice(opts)]
                 k += 1
                 continue
-            rest = len(g) - k
+            rest = 0
+            while k + rest < len(g) and g[k + rest] == 1:
+                rest += 1
             opts = {}
             for c, w in rhy.items():
                 if c.startswith('c_'):
@@ -532,7 +542,7 @@ class Composer:
         hi = max(n['m'] for n in S)
         if hi >= 83:
             tech.add('shift')
-        if isinstance(p['time'], list):
+        if isinstance(p['time'], list) or p['time'] in ('5/8', '7/8'):
             tech.add('mix')
         if len({m[1] for m in self.marks}) >= 3:
             tech.add('dyn')
@@ -546,7 +556,10 @@ class Composer:
             tech.add('det')
         score = (nps * 0.9 + (hi - 79) * 0.35 + chrom / len(S) * 30 + 1.2 * len(tech & {'tr', 'mo', 'gr'})
                  + 0.8 * len(tech & {'trip', 'sext', 'mix', 'chrom'}) + (0.9 if 'slow' in tech else 0)
-                 + 0.25 * len(tech))
+                 + 0.25 * len(tech)
+                 # 複拍子的切分感與二胡上較難的調（指法把位不順手）另加難度
+                 + (1.5 if p['time'] in ('3/8', '6/8', '12/8') else 0)
+                 + {'Bb': 1.0, 'Eb': 1.4, 'E': 1.2, 'A': 0.6}.get(p['key'], 0))
         self.meta = {'nps': round(nps, 2), 'hi': hi, 'chrom': chrom, 'tech': sorted(tech), 'score': round(score, 2)}
         return self.meta
 
