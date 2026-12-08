@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 二胡老師</title>
+<title>美斯特二胡老師</title>
 <style>
 :root{--bg:#f4f3f0;--sf:#fff;--sf2:#efeeea;--fg:#1c1c1e;--mut:#6b6b70;--mut2:#a0a0a6;--ln:rgba(28,28,30,.07);--bd:#e2e0db;--ac:#2f5d50;--acf:#fff;--acs:rgba(47,93,80,.09);--ok:#2f7d62;--bad:#b86b2a;--hg:linear-gradient(140deg,#2f5d50,#1d3b33);--hf:#f2faf6;
 --sh:0 1px 2px rgba(20,20,20,.04),0 14px 32px -18px rgba(20,20,20,.2);--r:1.25rem;--rm:.875rem;--ease:cubic-bezier(.3,.7,.2,1);
@@ -133,6 +133,15 @@ nav{grid-template-columns:repeat(7,1fr)}
 .staff .sl{stroke:var(--mut2);stroke-width:1;fill:none}.staff .ts{font:700 16px Georgia,serif;fill:currentColor}
 .dy{font:italic 700 13px Georgia,serif;color:var(--mut);fill:var(--mut)}
 .mr{fill:transparent;transition:fill .25s}.mr.cur{fill:var(--acs)}
+.staff .hp{stroke:var(--mut);stroke-width:1.2;fill:none}.staff .slr{stroke:currentColor;fill:none;stroke-width:1.15}.staff .art{stroke:currentColor;fill:none;stroke-width:1.3;stroke-linejoin:round}.staff .trk{font:italic 700 11px Georgia,serif;fill:currentColor}.staff .tpl{font:italic 700 10px Georgia,serif;fill:var(--mut)}.staff .grc{stroke:currentColor;stroke-width:1}.staff .tmk{font:700 12px Georgia,serif;fill:var(--mut)}
+.jc[data-a]::before{content:attr(data-a);position:absolute;top:-.8rem;left:50%;transform:translateX(-50%);font-size:.6rem;font-weight:700;color:var(--mut);white-space:nowrap}
+.mstmark{display:inline-flex;align-items:center;gap:.55rem}.mstmark b{display:block;font-size:1.05rem;letter-spacing:.04em}.mstmark small{display:block;font-size:.56rem;letter-spacing:.18em;color:var(--mut2);font-weight:600}
+.mstlogo{flex:none;display:inline-block;vertical-align:middle}.mstHero{margin:.2rem 0 .4rem}
+.etlv{flex-wrap:wrap;margin-bottom:.3rem}.etlv button{flex:1 0 auto}.etch{display:flex;flex-wrap:wrap;gap:.3rem;margin:-.2rem 0 .6rem}.etbt{display:flex;gap:.4rem}.etbt .btn{padding:.45rem .8rem;font-size:.8125rem;text-decoration:none}
+.plet{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.2rem 0 .7rem;flex-wrap:wrap}.plet .btn{width:auto;padding:.45rem .9rem;font-size:.8125rem;text-decoration:none}
+.mstT{margin-top:1.1rem;border-top:1px solid var(--ln);padding-top:1rem}.mstTh{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}.mstTh b{font-size:.95rem}
+.mstT p{margin:.35rem 0;line-height:1.6}.mstT ol,.mstT ul{margin:.3rem 0 .4rem;padding-left:1.25rem}.mstT li{margin:.4rem 0;line-height:1.6}.mstT .fx{display:block;color:var(--mut);font-size:.875rem;margin-top:.15rem}
+.mstT.big p,.mstT.big li{font-size:1.15rem}.mstSc{font-size:1.6rem;font-weight:800;color:var(--ac)}
 .nt{color:var(--fg);transition:color .2s}.nt.ok{color:var(--ok)}.nt.warn{color:var(--bad)}.nt.miss{color:#d0584f}
 .row2{display:grid;grid-template-columns:1fr 1.4fr;gap:.75rem;margin-bottom:1rem}
 #live{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;min-height:1.9rem;font-variant-numeric:tabular-nums}
@@ -499,6 +508,7 @@ body.camlive .lbar{top:auto;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px)
 <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19l7-7"/></symbol>
 <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9L12 4.5 21.5 9 12 13.5zM6.5 11.5V16c0 1.4 2.5 3 5.5 3s5.5-1.600 5.500-3v-4.500"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></symbol>
+<symbol id="i-mst" viewBox="0 0 40 40"><rect x="1.5" y="1.5" width="37" height="37" rx="8" fill="#b3262d"/><rect x="5" y="5" width="30" height="30" rx="5" fill="none" stroke="#fff" stroke-width="1.4" opacity=".85"/><text x="20" y="27.5" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" font-family="'Noto Serif TC','PingFang TC','Songti TC',serif">美</text><path d="M28.5 9.5v21" stroke="#fff" stroke-width="1.3" opacity=".9"/><circle cx="28.5" cy="31" r="1.6" fill="#fff"/></symbol>
 <symbol id="i-score" viewBox="0 0 24 24"><path d="M9 17.500V6l10-2v11.500"/><circle cx="7" cy="17.500" r="2"/><circle cx="17" cy="15.500" r="2"/></symbol>
 <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.500 1.500 0 0 1 3 0v5M11 10.500V4.500a1.500 1.500 0 0 1 3 0V11M14 11V6.500a1.500 1.500 0 0 1 3 0v7c0 4-2.500 6.500-6 6.500-2.500 0-4-1.200-5.500-3.500L4 14.500a1.500 1.500 0 0 1 2.500-1.500L8 14.500"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500M16 5.200a3.200 3.200 0 0 1 0 5.600M18 14c2 .7 3 2.300 3 5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol><symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol><symbol id="i-bow" viewBox="0 0 24 24"><path d="M4 19C6 10 12 5 20 5M5 20L20 5"/></symbol>
@@ -546,6 +556,7 @@ body.camlive .lbar{top:auto;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px)
 <button data-v="today" data-g="today"><svg class="ic"><use href="#i-home"/></svg><span data-i="nToday"></span></button>
 <button data-v="course" data-g="course"><svg class="ic"><use href="#i-cap"/></svg><span data-i="nLearn"></span></button>
 <button data-v="songs" data-g="songs"><svg class="ic"><use href="#i-score"/></svg><span data-i="nSongs"></span></button>
+<button data-v="etude" data-g="etude"><svg class="ic"><use href="#i-bow"/></svg><span data-i="nEtude"></span></button>
 <button data-v="home" data-g="prac"><svg class="ic"><use href="#i-tune"/></svg><span data-i="nPrac"></span></button>
 <button data-v="me" data-g="me"><svg class="ic"><use href="#i-users"/></svg><span data-i="nMe"></span></button>
 </nav>
@@ -600,11 +611,18 @@ body.camlive .lbar{top:auto;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px)
  <div class="gap" style="height:.9rem"></div>
  <div class="card"><p class="lbl" data-i="wishT"></p><p class="mut" data-i="wishD" style="margin:0 0 .6rem;font-size:.8125rem"></p><div class="tkf"><input class="tki" id="wishIn" maxlength="40"><button class="btn" id="wishAdd"><span data-i="tkAddL"></span></button></div><div class="wishl" id="wishList"></div></div>
 </div></section>
+<section id="v-etude"><div class="narrow">
+ <div class="mstHero"><span class="mstmark"><svg class="mstlogo" width="46" height="46" aria-hidden="true"><use href="#i-mst"/></svg><span><b data-i="mstName"></b><small>MEISTER ERHU TEACHER</small></span></span></div>
+ <div class="pt"><h1 data-i="tEtude"></h1><p data-i="subEtude"></p></div>
+ <div class="seg etlv" id="etLv"></div>
+ <div id="etCards"></div>
+</div></section>
 <section id="v-play"><div class="narrow">
  <button class="quiet plback" id="plBack">‹ <span id="plBackT"></span></button>
  <div class="pt" style="margin-top:.2rem"><h1 id="plTitle"></h1><p id="plIntro"></p></div>
  <div id="plA"></div>
- <div class="plopt" id="plOpt"><div class="seg" id="plSpd"><button data-v="1" data-i="plSlow"></button><button data-v="0" data-i="plOrig"></button></div><label class="plg"><input type="checkbox" id="plGuide"><span data-i="plGuideL"></span></label></div>
+ <div class="plet" id="plEt" hidden></div>
+ <div class="plopt" id="plOpt"><div class="seg" id="plSpd"><button data-v="2" id="plHalf" data-i="plHalf" hidden></button><button data-v="1" data-i="plSlow"></button><button data-v="0" data-i="plOrig"></button></div><div class="seg" id="plNt" hidden><button data-v="staff" data-i="dStaff"></button><button data-v="jian" data-i="dJian"></button></div><label class="plg"><input type="checkbox" id="plGuide"><span data-i="plGuideL"></span></label></div>
  <div class="row2 r2e" id="plB" style="margin-top:.7rem"></div>
  <p class="mut plbest" id="plBest" hidden></p>
  <div id="plD"></div><div class="gap" style="height:.8rem"></div><div id="plE"></div>
@@ -827,7 +845,155 @@ body.camlive .lbar{top:auto;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px)
 </div></section>
 </div></main>
 <script>
-const TXT=`app|AI 二胡老師|AI Erhu Teacher|AI二胡先生
+const TXT=`app|美斯特二胡老師|Meister Erhu Teacher|マイスター二胡先生
+mstName|美斯特二胡老師|Meister Erhu Teacher|マイスター二胡先生
+nEtude|練習曲|Études|練習曲
+tEtude|美斯特練習曲|Meister Études|マイスター練習曲
+subEtude|依難易度排列的二胡練習曲，每首都有強弱表情。先聽示範，再錄音讓老師幫你聽出問題。|Erhu études ordered by difficulty, each with dynamics. Listen to the demo, then record yourself and the teacher will point out what to fix.|難易度順に並んだ二胡練習曲。どの曲にも強弱があります。お手本を聴いてから録音すると、先生が直すべき点を教えてくれます。
+etAll|全部|All|すべて
+etLvN|第 {n} 級|Level {n}|{n} 級
+etL1|入門|Starter|入門
+etL2|初級|Elementary|初級
+etL3|初中級|Lower intermediate|初中級
+etL4|中級|Intermediate|中級
+etL5|中高級|Upper intermediate|中上級
+etL6|高級|Advanced|上級
+etGo|練習|Practice|練習
+etTitle|美斯特練習曲 第 {n} 首|Meister Étude No. {n}|マイスター練習曲 第{n}番
+etDiff|難易度|Difficulty|難易度
+etFocus|練習重點|Focus|練習ポイント
+etMidi|下載 MIDI|Download MIDI|MIDI をダウンロード
+etLoading|正在載入練習曲…|Loading études…|練習曲を読み込み中…
+etFail|練習曲載入失敗，請確認網路後再試一次。|Couldn’t load the études. Check your connection and try again.|練習曲を読み込めませんでした。接続を確認してもう一度お試しください。
+plHalf|半速|Half|半分
+etM_maj|大調|major|長調
+etM_min|小調|minor|短調
+etM_dor|商調式|Dorian (shang mode)|ドリア（商調）
+etM_mix|徵調式|Mixolydian (zhi mode)|ミクソリディア（徴調）
+eqFast|快速十六分音符|Fast 16ths|速い16分音符
+eqSlow|慢板長弓與音色|Slow bows & tone|ゆっくりの長い弓と音色
+eqSlur|連弓|Slurs|スラー
+eqDet|分弓|Détaché|デタシェ
+eqStac|頓弓|Staccato|スタッカート
+eqAcc|重音|Accents|アクセント
+eqTr|顫音|Trills|トリル
+eqMo|波音|Mordents|モルデント
+eqGr|倚音|Grace notes|装飾音
+eqTrip|三連音|Triplets|三連符
+eqSext|六連音|Sextuplets|六連符
+eqChrom|變化音|Accidentals|臨時記号
+eqShift|換把|Shifting|ポジション移動
+eqMix|變換拍子|Mixed meter|変拍子
+eqDyn|力度對比|Dynamic contrast|強弱の対比
+eqTie|延音線|Ties|タイ
+eqRest|休止與起弓|Rests & re-starts|休符と弓の出だし
+tcRole_beginner|初學者|Beginner|初心者
+tcRole_student|術科學生|Music student|音楽専攻生
+tcRole_senior|樂齡學習者|Senior learner|シニア学習者
+tcRole_free|自由練習|Free practice|自由練習
+tcBars|（第 {b} 小節）| (bars {b})|（{b} 小節目）
+tcHiB|完成了，很棒！整體 {s} 分。老師聽到 {n} 個可以更好的地方：|You made it to the end — well done! Overall {s}. Here’s what to improve next:|最後まで弾けました！総合 {s} 点。次に良くできるところ：
+tcHiS|總評 {s} 分（音準 {p}%、節奏 {r}%、力度 {d}）。以下依嚴重程度排列：|Overall {s} (pitch {p}%, rhythm {r}%, dynamics {d}). Issues, most serious first:|総合 {s} 点（音程 {p}%、リズム {r}%、強弱 {d}）。重要な順に：
+tcHiE|練得很用心，{s} 分！今天只要注意一件事：|Lovely effort — {s}! Just one thing to work on today:|よく頑張りました、{s} 点！今日はひとつだけ気をつけましょう：
+tcHiF|{s} 分 · 音準 {p}% · 節奏 {r}% · 力度 {d}|{s} · pitch {p}% · rhythm {r}% · dynamics {d}|{s} 点 · 音程 {p}% · リズム {r}% · 強弱 {d}
+tcGoodB|太棒了！音準、節奏和強弱都很穩定。可以試試原速，或挑戰下一首。|Excellent! Pitch, rhythm and dynamics were all steady. Try full speed or the next étude.|素晴らしい！音程・リズム・強弱すべて安定しています。原速か次の曲に挑戦しましょう。
+tcGoodS|{s} 分，沒有明顯問題（音準 {p}%、節奏 {r}%、力度 {d}）。下一步：提高到原速，並加強樂句的強弱層次與揉弦表情。|{s} with no clear weaknesses (pitch {p}%, rhythm {r}%, dynamics {d}). Next: full tempo, with more shaped phrasing and vibrato.|{s} 点、目立つ問題はありません（音程 {p}%、リズム {r}%、強弱 {d}）。次は原速で、フレーズの強弱とビブラートを磨きましょう。
+tcGoodE|拉得真好，音很穩！記得休息一下，明天再來練。|Beautifully played and very steady! Take a rest and come back tomorrow.|とても安定していて素敵でした！少し休んで、また明日練習しましょう。
+tcGoodF|很穩，沒有明顯問題。|Solid — no clear problems.|安定しています。目立つ問題はありません。
+tcEndB|下次先選「半速」，一次只改一個地方就好。|Next time pick “Half” speed and fix one thing at a time.|次は「半分」の速さで、一度にひとつだけ直しましょう。
+tcEndS|練習計畫：① 把標出的小節單獨拿出來，用半速練 5 遍；② 連續 3 次全對就加 5 BPM；③ 回到原速完整錄一次，和這次的分數比較。|Plan: ① isolate the bars listed and play them 5× at half speed; ② add 5 BPM after 3 clean runs; ③ record a full run at tempo and compare.|練習計画：① 指摘の小節だけを半分の速さで5回；② 3回続けて正確なら5 BPM上げる；③ 原速で通して録音し、今回と比べる。
+tcEndE|每練 15 分鐘就休息一下，放鬆肩膀和右手手腕，慢慢來就會進步。|Rest every 15 minutes and keep your shoulders and right wrist relaxed. Slow and steady wins.|15分ごとに休憩し、肩と右手首の力を抜きましょう。ゆっくりで大丈夫です。
+tcEndF||
+tcExam|考級提醒：評審最先聽音準與節奏的穩定度，換把與高把位音準是最常見的扣分點。|Exam tip: examiners listen first for stable pitch and rhythm; shifts and high-position intonation lose the most marks.|試験のヒント：審査員はまず音程とリズムの安定を聴きます。ポジション移動とハイポジションの音程が最も減点されやすい点です。
+tcNext|挑戰下一首：{t}|Try the next one: {t}|次に挑戦：{t}
+tc_miss|有不少音沒有拉出來|Quite a few notes were missing|弾けていない音がかなりありました
+tcd_miss|漏掉 {n} 個音，多半是換弦或換把時聲音斷掉|{n} notes not detected, mostly at string crossings or shifts|{n} 音が検出されませんでした。主に移弦・ポジション移動の箇所です
+tf_miss|先放慢速度，每個音都要拉滿再換下一個。|Slow down and let every note sound fully before moving on.|速さを落とし、一音ずつしっかり鳴らしてから次へ。
+tfd_miss|把這幾小節用半速、分弓逐音練，確認每個音弓毛都貼著弦；換弦時手腕先帶、手臂再跟上。|Practise these bars détaché at half speed so the hair stays on the string for every note; at crossings lead with the wrist, then the arm.|これらの小節を半分の速さでデタシェ練習し、毛が弦から離れないように。移弦は手首から先に。
+tc_missFast|快速的十六分音符有好幾個沒有拉清楚|Several fast 16ths weren’t clear|速い16分音符がいくつか不明瞭でした
+tcd_missFast|十六分音符漏了 {n} 個：左手手指落下不夠快、或右手弓段太長|{n} sixteenths missing: left fingers not dropping fast enough, or the bow stroke is too long|16分音符が {n} 音抜けています：左指の打鍵が遅いか、弓の幅が長すぎます
+tf_missFast|手指要像小鎚子一樣「敲」下去，弓用小段一點。|Drop the fingers like little hammers and use a shorter section of bow.|指を小さなハンマーのように落とし、弓は短めに使いましょう。
+tfd_missFast|用附點節奏（長短、短長）各練 3 遍，再回到平均的十六分音符；右手用中弓、弓段縮短約一半。|Practise in dotted rhythms (long-short, short-long) 3× each, then even 16ths; use the middle of the bow with half the stroke length.|付点リズム（長短・短長）で各3回練習してから均等な16分音符へ。弓は中弓で幅を半分に。
+tc_pSharp|整體音準偏高|Your pitch tends to be sharp overall|全体的に音程が高めです
+tcd_pSharp|整體平均偏高約 {c} 音分，按音位置太靠下（靠近琴碼）|On average about {c} cents sharp — fingers placed too low (toward the bridge)|平均で約 {c} セント高め。押さえる位置が駒寄りです
+tf_pSharp|手指往上（往千斤方向）一點點，先用調音器校準空弦。|Move your fingers slightly up toward the qianjin, and check the open strings with the tuner first.|指を少し千斤側へ。まずチューナーで開放弦を合わせましょう。
+tfd_pSharp|先用調音器確認內外弦（D–A），再用空弦對照做「定音練習」：每個音先停一拍聽清楚再往下。|Check the open strings (D–A) with the tuner, then do anchor-pitch practice against the open strings, pausing a beat on each note to listen.|チューナーで開放弦（D–A）を確認し、開放弦と比べる音程練習を。各音で一拍止まって聴きましょう。
+tc_pFlat|整體音準偏低|Your pitch tends to be flat overall|全体的に音程が低めです
+tcd_pFlat|整體平均偏低約 {c} 音分，按音位置太靠上（靠近千斤）|On average about {c} cents flat — fingers placed too high (toward the qianjin)|平均で約 {c} セント低め。押さえる位置が千斤寄りです
+tf_pFlat|手指往下（往琴碼方向）一點點，先用調音器校準空弦。|Move your fingers slightly down toward the bridge, and check the open strings with the tuner first.|指を少し駒側へ。まずチューナーで開放弦を合わせましょう。
+tfd_pFlat|先確認空弦沒有跑掉，再練一遍音階，每個音和調音器對齊後才往下；注意二指、三指之間的距離。|Make sure the open strings haven’t drifted, then play the scale matching each note to the tuner; watch the spacing between fingers 2 and 3.|開放弦がずれていないか確認し、音階を一音ずつチューナーに合わせて。2指と3指の間隔に注意。
+tc_pDegHi|{nm}（簡譜 {dg}）常常拉得太高|{nm} (jianpu {dg}) is often too high|{nm}（数字譜 {dg}）が高くなりがちです
+tcd_pDegHi|{nm}（簡譜 {dg}）平均偏高 {c} 音分，這個指位的手指位置固定錯了|{nm} (jianpu {dg}) is {c} cents sharp on average — that finger is consistently misplaced|{nm}（数字譜 {dg}）が平均 {c} セント高め。この指の位置が一貫してずれています
+tf_pDegHi|拉到 {nm} 時手指放上面一點點。|When you play {nm}, put that finger a little higher up the string.|{nm} では指を少し上に置きましょう。
+tfd_pDegHi|把含 {nm} 的小節拿出來，先拉空弦再拉 {nm} 對照；用調音器找到正確位置後，讓手指停在弦上記住距離。|Isolate the bars with {nm}; alternate open string and {nm}, find the spot with the tuner and leave the finger down to memorise the distance.|{nm} を含む小節を抜き出し、開放弦と交互に弾いて確認。チューナーで正しい位置を見つけ、指を置いたまま距離を覚えます。
+tc_pDegLo|{nm}（簡譜 {dg}）常常拉得太低|{nm} (jianpu {dg}) is often too low|{nm}（数字譜 {dg}）が低くなりがちです
+tcd_pDegLo|{nm}（簡譜 {dg}）平均偏低 {c} 音分，這個指位的手指位置固定錯了|{nm} (jianpu {dg}) is {c} cents flat on average — that finger is consistently misplaced|{nm}（数字譜 {dg}）が平均 {c} セント低め。この指の位置が一貫してずれています
+tf_pDegLo|拉到 {nm} 時手指放下面一點點。|When you play {nm}, put that finger a little lower down the string.|{nm} では指を少し下に置きましょう。
+tfd_pDegLo|把含 {nm} 的小節拿出來，先拉空弦再拉 {nm} 對照；用調音器找到正確位置後，讓手指停在弦上記住距離。|Isolate the bars with {nm}; alternate open string and {nm}, find the spot with the tuner and leave the finger down to memorise the distance.|{nm} を含む小節を抜き出し、開放弦と交互に弾いて確認。チューナーで正しい位置を見つけ、指を置いたまま距離を覚えます。
+tc_pHigh|高把位的音不太準|High-position notes are out of tune|ハイポジションの音程が不安定です
+tcd_pHigh|高把位（F♯5 以上）平均誤差 {c} 音分，明顯比低把位差|High positions (F♯5 and up) average {c} cents off — clearly worse than low positions|ハイポジション（F♯5以上）の平均誤差は {c} セントで、ローポジションより明らかに大きい
+tf_pHigh|往上換把時，手要整個移動，不要只伸手指。|When you shift up, move the whole hand, not just a finger.|上のポジションへは指だけでなく手全体を動かしましょう。
+tfd_pHigh|練二把、三把的固定位置：每天用慢速拉一次高把位音階，虎口位置對準記號；高把位手指間距較小，按音要更密。|Drill 2nd/3rd position frames: a slow high-position scale daily with the hand anchored at a fixed spot; finger spacing gets narrower up high.|2・3ポジションの型を練習：毎日ゆっくり高いポジションの音階を。手の位置を固定し、上ほど指の間隔が狭くなることに注意。
+tc_pShift|大跳音或換把後的音不準|Notes after big leaps or shifts are off|跳躍やポジション移動の後の音程がずれています
+tcd_pShift|換把或大跳後的音平均誤差 {c} 音分|After shifts or leaps the average error is {c} cents|移動・跳躍後の音の平均誤差は {c} セント
+tf_pShift|換把前先在心裡唱出下一個音，再移動。|Hear the next note in your head before you shift.|移動する前に次の音を頭の中で歌ってから。
+tfd_pShift|用「滑音換把」慢練：先把滑動過程拉出聲，確認落點準確後，再逐漸把滑音縮短到聽不見。|Slow glide-shift practice: make the slide audible first, confirm the landing pitch, then shorten the slide until it disappears.|グリッサンドでゆっくり移動練習：まず移動を音にして着地点を確認し、徐々に滑りを短くして聞こえなくします。
+tc_rLate|整體拍子跟得慢|You’re generally behind the beat|全体的に拍より遅れています
+tcd_rLate|平均比拍點晚 {ms} 毫秒|On average {ms} ms behind the beat|平均で拍より {ms} ミリ秒遅れ
+tf_rLate|打開拍子聲，每拍提早準備下一個音。|Turn on the click and prepare each next note earlier.|メトロノームを鳴らし、次の音を早めに準備しましょう。
+tfd_rLate|右手提早準備弓段、左手提早按好下一個音；用節拍器先練「預備拍」到下一個音的銜接。|Prepare the bow and left-hand finger before the beat; practise the transition into each beat with the metronome.|弓と左指を拍の前に準備し、メトロノームで拍への移り変わりを練習。
+tc_rEarly|整體拍子搶快|You’re generally rushing ahead of the beat|全体的に拍より先走っています
+tcd_rEarly|平均比拍點早 {ms} 毫秒|On average {ms} ms ahead of the beat|平均で拍より {ms} ミリ秒早い
+tf_rEarly|每個長音都要拉滿，聽到拍子再走。|Hold every long note to its full length and wait for the click.|長い音は最後まで伸ばし、拍を聴いてから次へ。
+tfd_rEarly|長音、附點與休止要數滿；用節拍器打在第 2、4 拍練一次，訓練穩定的內在拍感。|Count long notes, dots and rests in full; try the metronome on beats 2 and 4 to build a steady inner pulse.|長い音・付点・休符を数えきること。メトロノームを2・4拍に置いて内なる拍感を鍛えましょう。
+tc_rDrag|越拉越慢|You slowed down as you went|だんだん遅くなっています
+tcd_rDrag|後段比前段慢了約 {ms} 毫秒，速度沒有維持|The second half is about {ms} ms later than the first — tempo wasn’t held|後半が前半より約 {ms} ミリ秒遅く、テンポが保てていません
+tf_rDrag|從後半段開始練，練熟了再接起來。|Practise the second half on its own first, then join it up.|後半だけを先に練習してからつなげましょう。
+tfd_rDrag|後半段往往較難或較累：把後半段單獨練到穩定，再用節拍器全曲連奏；也檢查右手是否越拉越用力。|The second half is often harder or more tiring: secure it on its own, then play through with the metronome; check the right arm isn’t tensing up.|後半は難しく疲れやすいので、単独で安定させてから通しで。右腕に力が入っていないかも確認。
+tc_rRush|越拉越快|You sped up as you went|だんだん速くなっています
+tcd_rRush|後段比前段搶快約 {ms} 毫秒|The second half is about {ms} ms ahead of the first|後半が前半より約 {ms} ミリ秒先走っています
+tf_rRush|開著拍子聲拉，熟的地方也不要加速。|Keep the click on and don’t speed up in the easy parts.|メトロノームを鳴らし、慣れた所でも速くしないこと。
+tfd_rRush|熟悉的段落容易不自覺加速：全曲開節拍器，並在每一句開頭默數一小節。|Familiar passages tend to run away: use the click throughout and count a silent bar before each phrase.|慣れた部分は走りがち。全曲メトロノームを使い、各フレーズの前に1小節数えましょう。
+tc_rFast|十六分音符不平均|Your 16ths are uneven|16分音符が均等ではありません
+tcd_rFast|十六分音符平均偏離拍點 {ms} 毫秒，前後快慢不一|16ths deviate from the grid by {ms} ms on average — uneven spacing|16分音符が平均 {ms} ミリ秒ずれ、粒がそろっていません
+tf_rFast|先用慢速，每個音一樣長，像時鐘一樣。|Go slowly and make every note the same length, like a clock ticking.|ゆっくり、時計のように同じ長さで。
+tfd_rFast|節拍器設成八分音符，速度先降到 60%；用附點節奏變奏練，再回到平均，左右手要同時到位。|Set the metronome to eighth notes at 60% speed; practise dotted variants, then even 16ths, making both hands land together.|メトロノームを8分音符・60%の速さに。付点の変奏で練習し、均等に戻します。左右の手を同時に。
+tc_rDot|附點節奏拉成了平均的八分音符|Dotted rhythms came out as even eighths|付点リズムが均等な8分音符になっています
+tcd_rDot|附點八分＋十六分被拉平均了，長短不明顯|Dotted-eighth + sixteenth figures were flattened into even notes|付点8分＋16分の長短がはっきりしません
+tf_rDot|附點的音拉長一點，後面的短音輕快一點。|Lengthen the dotted note and make the short one light and quick.|付点の音を長めに、後ろの短い音を軽く速く。
+tfd_rDot|心裡數「1-e-&-a」：附點佔前三格、短音只佔最後一格；弓速要配合長短分配弓段。|Count “1-e-&-a”: the dotted note takes three, the short note only the last; plan bow distribution to match.|「1-e-&-a」と数え、付点は3つ分、短い音は最後の1つだけ。弓の配分も合わせて。
+tc_dFlat|強弱差別不夠大|There isn’t enough difference between loud and soft|強弱の差が小さすぎます
+tcd_dFlat|f 與 p 段落的音量只差 {db} dB，聽起來都一樣大聲|Your f and p passages differ by only {db} dB — they sound the same|f と p の音量差が {db} dB しかなく、同じに聞こえます
+tf_dFlat|強的地方弓拉快一點、壓一點；弱的地方弓慢、輕。|For forte use more bow speed and weight; for piano, slow and light bow.|強いところは弓を速く・重く、弱いところはゆっくり・軽く。
+tfd_dFlat|力度靠弓速、弓壓、接觸點三者控制：練「力度階梯」——同一個長音依序拉 p、mp、mf、f，每級要聽得出差別。|Dynamics come from bow speed, weight and contact point: do a dynamic ladder — one long note at p, mp, mf, f with audible steps.|強弱は弓速・弓圧・接触点で作ります。強弱の階段練習：一つの長い音を p・mp・mf・f と段階的に。
+tc_dWrong|強弱的方向和譜上相反|Your dynamics went against the markings|強弱が楽譜と逆になっています
+tcd_dWrong|音量變化和譜上的力度記號幾乎沒有對應|Your volume barely follows the written dynamics|音量の変化が強弱記号とほとんど対応していません
+tf_dWrong|先看清楚每一句開頭的 p、mf、f 再拉。|Look at the p, mf, f at the start of each phrase before you play it.|各フレーズの p・mf・f を確認してから弾きましょう。
+tfd_dWrong|先用鉛筆圈出所有力度記號，練習時只拉強弱、不管音準，確定方向正確後再合起來。|Circle every dynamic marking, then play the piece focusing only on dynamics before adding everything back.|強弱記号をすべて丸で囲み、まず強弱だけに集中して弾いてから全体を合わせます。
+tc_dHair|漸強、漸弱沒有拉出來|Crescendos and diminuendos didn’t come through|クレッシェンド・デクレッシェンドが表れていません
+tcd_dHair|譜上的漸強／漸弱有一半以上聽不出變化|More than half of the hairpins had no audible change|半分以上の松葉記号で変化が聞こえません
+tf_dHair|漸強時弓慢慢加快，漸弱時慢慢放輕。|For crescendo gradually speed up the bow; for diminuendo gradually lighten it.|クレッシェンドは弓を徐々に速く、デクレッシェンドは徐々に軽く。
+tfd_dHair|先規劃弓段：漸強從弓尖往弓根留弓，漸弱反之；用一個長音練 4 拍漸強、4 拍漸弱。|Plan bow distribution: save bow for the crescendo, release for the diminuendo; practise 4-beat swells on a single note.|弓の配分を計画し、クレッシェンドに弓を残すこと。一つの音で4拍のクレッシェンド・4拍のデクレッシェンドを練習。
+tc_dAcc|重音不明顯|The accents weren’t clear|アクセントがはっきりしません
+tcd_dAcc|標了重音（>）的音沒有比旁邊的音大聲|Accented notes (>) were no louder than their neighbours|アクセント（>）の音が周りの音より大きくありません
+tf_dAcc|重音的開頭弓要「咬」一下弦再拉出去。|Let the bow “bite” the string at the start of an accent.|アクセントの頭で弓が弦を「噛む」ように。
+tfd_dAcc|重音靠弓頭的瞬間壓力與弓速：起弓前先把弓壓在弦上，再快速放出；之後立刻放鬆，避免整個音都太用力。|Accents come from a quick burst of weight and speed: set the bow, release quickly, then relax immediately.|アクセントは瞬間的な圧と弓速で。弓を弦にセットして素早く放ち、すぐに力を抜きます。
+tc_aStac|頓弓拉得太長|The staccato notes were too long|スタッカートが長すぎます
+tcd_aStac|標了頓弓（·）的音拉得太滿，音與音之間沒有停頓|Staccato notes (·) were held too long with no space between them|スタッカート（·）の音が長く、音の間に隙間がありません
+tf_aStac|拉完一個音弓就停一下，讓聲音斷開。|Stop the bow briefly after each note to separate them.|一音ごとに弓を止めて音を切りましょう。
+tfd_aStac|頓弓是「拉—停」：每個音用短弓段快速拉出，弓停在弦上不離開，形成清楚的間隔。|Staccato is “stroke–stop”: a short quick stroke, then the bow stops on the string, leaving a clear gap.|スタッカートは「弾いて止める」。短く速いストロークの後、弓を弦の上で止めて隙間を作ります。
+tc_aSlur|連弓的地方斷開了|Your slurs were broken up|スラーが途切れています
+tcd_aSlur|連弓記號內的音之間有明顯空隙，像分開拉的|Notes under slurs had gaps, as if bowed separately|スラー内の音の間に隙間があり、別々に弾いたように聞こえます
+tf_aSlur|連弓時弓不要停，只用左手換音。|Keep the bow moving under a slur and change notes with the left hand only.|スラーでは弓を止めず、左手だけで音を変えましょう。
+tfd_aSlur|先算好一弓要拉幾個音、分配弓段；練習時弓速保持均勻，左手手指提前準備，換音時不要減少弓壓。|Plan how many notes per bow and distribute it; keep an even bow speed and prepare left-hand fingers early without easing the bow weight.|一弓に何音入るか計画し配分を。弓速を一定に保ち、左指を早めに準備して、音を変えるときも弓圧を抜かないこと。
+tc_tLong|長音不夠穩定|Long notes weren’t steady|長い音が安定していません
+tcd_tLong|長音的音高在中途漂移，代表按弦壓力或弓速不穩|Pitch drifts during long notes — unsteady finger pressure or bow speed|長い音の途中で音程が揺れています。押さえる圧か弓速が不安定です
+tf_tLong|長音時手指按穩，弓速保持一樣快。|Keep the finger steady and the bow speed even on long notes.|長い音は指を安定させ、弓速を一定に。
+tfd_tLong|每天練「長弓」：空弦與按音各 4 拍一弓，用調音器看指針是否保持在中央；揉弦要以音準為中心上下對稱。|Daily long bows: 4 beats per bow on open strings and stopped notes, watching the tuner needle stay centred; keep vibrato symmetrical around the pitch.|毎日のロングボウ：開放弦と押さえた音で一弓4拍。チューナーの針を中央に。ビブラートは音程を中心に上下対称に。
+tc_end|後半段明顯比前半段失誤多|You made more mistakes in the second half|後半でミスが明らかに増えています
+tcd_end|後半段正確率比前半段低了很多，可能是體力或專注力下降|Accuracy dropped a lot in the second half — fatigue or lapses in focus|後半の正確さが大きく下がっています。疲れか集中力の低下かもしれません
+tf_end|分成兩段練，中間休息一下。|Practise it in two halves with a short break between.|前半と後半に分け、間で休憩しましょう。
+tfd_end|從後半段開始練、倒過來接回前面；檢查握弓與肩膀是否緊繃，緊張會讓後段越拉越累。|Start practice from the second half and work backwards; check bow hold and shoulders for tension, which builds fatigue.|後半から練習し前へつなげていく方法を。弓の持ち方と肩に力が入っていないか確認しましょう。
 pick|請選擇你的身分|Who are you?|あなたは？
 pickSub|之後可在「設定」隨時切換|You can switch anytime in Settings|設定でいつでも切り替えられます
 r_beginner|我是初學者|I’m a beginner|初心者です
@@ -848,7 +1014,7 @@ roadmap|即將推出|Coming soon|近日公開
 road0|拍照／PDF 自動識譜|Photo and PDF score recognition|写真・PDFの自動楽譜認識
 road1|個人化手形偵測|Personalized hand-shape detection|手の形の検出
 road2|弓與肩膀偵測|Bow and shoulder detection|弓と肩の検出
-road3|AI 老師課程|AI teacher lessons|AIレッスン
+road3|美斯特老師課程|Meister lessons|マイスター先生のレッスン
 goTune|開始調音|Open tuner|調音を開く
 goBeat|節拍器|Metronome|メトロノーム
 mD|內弦 D|Inner D|内弦 D
@@ -939,7 +1105,7 @@ replay|重新播放功能介紹|Replay feature intro|機能紹介をもう一度
 avail|可使用|Available|利用可能
 part|部分可用|Partly available|一部利用可能
 hl|功能用途§如何使用§注意事項§AI 能提供的分析§使用範例|Purpose§How to use§Notes§What the AI analyzes§Example|機能の目的§使い方§注意事項§AIが分析すること§使用例
-to0|AI 老師§從持琴、空弦到曲目，AI 依你的程度安排課程並即時指導。|AI teacher§From posture and open strings to full pieces, the AI plans lessons for your level and coaches you live.|AI先生§構え方・開放弦から曲まで、レベルに合わせてレッスンを組み、リアルタイムで指導します。
+to0|美斯特老師§從持琴、空弦到曲目，AI 依你的程度安排課程並即時指導。|Meister Teacher§From posture and open strings to full pieces, the AI plans lessons for your level and coaches you live.|AI先生§構え方・開放弦から曲まで、レベルに合わせてレッスンを組み、リアルタイムで指導します。
 to1|AI 音準分析§聽你拉的每個音，告訴你偏高或偏低多少音分，並畫出音準曲線。|AI pitch analysis§It listens to every note, tells you how many cents sharp or flat, and draws your pitch curve.|AI音程分析§1音ずつ聴き取り、何セント高い・低いかを教え、音程のグラフを描きます。
 to2|AI 手型分析§用相機看你的手形，與你的標準手形比對，並用語音提醒你調整。|AI hand-shape analysis§The camera compares your hand with your own reference shape and speaks adjustments.|AI手の形分析§カメラで手の形を見て、あなたの基準の形と比べ、音声で修正を促します。
 to3|AI 運弓分析§偵測弓是否水平、弓速是否平均，也會提醒你肩膀是否放鬆。|AI bowing analysis§It checks that the bow stays level and the speed is even, and reminds you to relax your shoulders.|AI運弓分析§弓が水平か、弓の速さが一定かを検出し、肩の力が抜けているかも知らせます。
@@ -1414,14 +1580,14 @@ w6|調音器§拉一個音，指針停在中間綠色區就是準。|Tuner§Play
 w7|示範演奏§每份譜都可以先聽一次示範再拉。|Hear the demo§Listen to any score once before you play it.|模範演奏§どの譜面も、弾く前に一度聴けます。
 w8|我的§等級、徽章、設定都在這裡，這個導覽也能在這裡重看。|Me§Your level, badges and settings, and you can replay this tour here.|マイ§レベル、バッジ、設定。このツアーもここで見直せます。
 appH|二胡小幫手|Erhu Helper|二胡ヘルパー
-mT|AI 老師|AI Teacher|AI先生
+mT|美斯特老師|Meister Teacher|マイスター先生
 mH|小幫手|Helper|ヘルパー
 nToday|首頁|Home|ホーム
 nCourse|課程|Course|コース
 r_free|直接打開二胡小幫手|Just open the Erhu Helper|ヘルパーだけ使う
 d_free|只使用調音、節拍、姿勢偵測等練習工具|Use the tuner, metronome and posture tools only|練習ツールだけ使う
-tip_free|需要上課時，點上方的「AI 老師」就能切換。|Tap AI Teacher at the top whenever you want lessons.|上の「AI先生」でレッスンへ
-aiName|AI 老師|AI Teacher|AI先生
+tip_free|需要上課時，點上方的「美斯特老師」就能切換。|Tap Meister Teacher at the top whenever you want lessons.|上の「マイスター先生」でレッスンへ
+aiName|美斯特老師|Meister Teacher|マイスター先生
 aiListen|聽老師說|Listen|聞く
 ai_first|歡迎！今天只要 5 分鐘，我們從認識你的二胡開始。|Welcome! Just 5 minutes today. We start by getting to know your erhu.|ようこそ！今日は5分だけ。まず二胡を知ることから始めましょう。
 ai_next|今天我們來學「{n}」，大約 {m} 分鐘就能完成。|Today we'll learn "{n}", about {m} minutes.|今日は「{n}」、約{m}分です。
@@ -1696,7 +1862,7 @@ let SIMBACK=null,VCUR=null;
 /* speech belongs to the screen that started it: stop it when the screen or lesson step changes */
 function ttsStop(){try{if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}}
 function simBackUI(){const b=$('#simBack');if(!b)return;const L=SIMBACK==='lesson';b.dataset.go=L?'lesson':'today';b.querySelector('span').textContent=t(L?'lsBackL':'nToday')}
-function view(v){if(v!==VCUR)ttsStop();VCUR=v;if(v==='sim')setTimeout(simBackUI,0);else SIMBACK=null;if(LS&&LS.tool&&v!==LS.toolView&&v!=='lesson')lbHide();if(TVIEWS.includes(v)){setMode('t');if(v!=='lesson')S.lastT=v;crUI()}else if(HVIEWS.includes(v)&&!(LS&&LS.tool)){setMode('h');S.lastH=v}if(v==='cam')preloadModels();if(v!=='cam'&&camOn)stopCam();if(GK&&GK!==v&&!$('#coach').hidden)$('#coach').hidden=true;if(v!=='drill'&&v!=='play'&&DM)stopDemo();if(v==='tune'&&!stream&&!walkOn)mic();if(v!=='tune'&&stream)mic();if(v!=='cam'&&camOn)stopCam();if(S.read)setTimeout(readSec,350);if(v==='tune'||v==='drill')setTimeout(()=>guide(v),500);if(v!=='drill'&&v!=='play'&&P&&P.on)stopDrill();if(v==='play'||v==='drill')placeDrill(v);if(v==='sim')SIM.open();else{SIM.close();if(simStream)simCamBg(false)}if(v==='play')plUI();$$('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const grp=NAVG[v]||v;$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===grp));$('#ptabs').hidden=grp!=='prac'||v==='home';$$('#ptabs button').forEach(b=>b.classList.toggle('sel',b.dataset.go===v));if(v==='me')meUI();if(v==='songs')songsUI();$('main').scrollTop=0}
+function view(v){if(v!==VCUR)ttsStop();VCUR=v;if(v==='sim')setTimeout(simBackUI,0);else SIMBACK=null;if(LS&&LS.tool&&v!==LS.toolView&&v!=='lesson')lbHide();if(TVIEWS.includes(v)){setMode('t');if(v!=='lesson')S.lastT=v;crUI()}else if(HVIEWS.includes(v)&&!(LS&&LS.tool)){setMode('h');S.lastH=v}if(v==='cam')preloadModels();if(v!=='cam'&&camOn)stopCam();if(GK&&GK!==v&&!$('#coach').hidden)$('#coach').hidden=true;if(v!=='drill'&&v!=='play'&&DM)stopDemo();if(v==='tune'&&!stream&&!walkOn)mic();if(v!=='tune'&&stream)mic();if(v!=='cam'&&camOn)stopCam();if(S.read)setTimeout(readSec,350);if(v==='tune'||v==='drill')setTimeout(()=>guide(v),500);if(v!=='drill'&&v!=='play'&&P&&P.on)stopDrill();if(v==='play'||v==='drill')placeDrill(v);if(v==='sim')SIM.open();else{SIM.close();if(simStream)simCamBg(false)}if(v==='play')plUI();$$('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const grp=v==='play'&&PL&&PL.et?'etude':(NAVG[v]||v);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===grp));$('#ptabs').hidden=grp!=='prac'||v==='home';$$('#ptabs button').forEach(b=>b.classList.toggle('sel',b.dataset.go===v));if(v==='me')meUI();if(v==='songs')songsUI();if(v==='etude')etUI();$('main').scrollTop=0}
 $$('nav button').forEach(b=>b.onclick=()=>view(b.dataset.v));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)view(b.dataset.go)});
 
@@ -1789,7 +1955,7 @@ document.addEventListener('keydown',e=>{if(!$('#v-beat').classList.contains('on'
 const TON={C:0,D:2,E:4,F:5,G:7,A:9},MOD={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],pen:[0,2,4,7,9]},LV=['p','mp','mf','f'];
 const DD={nt:'staff',key:'D',mode:'maj',time:'4/4',tonal:1,bars:4,tempo:60,r:{h:1,q:1,e:0,dot:0,s:0},level:'easy',clef:'treble',ties:0,gClick:1,gPos:1};
 const O=()=>{if(!S.drill)S.drill=JSON.parse(JSON.stringify(DD));const o=S.drill;for(const k in DD)if(o[k]==null)o[k]=JSON.parse(JSON.stringify(DD[k]));if(o.r.s==null)o.r.s=0;return o};
-const SIG={'2/4':[1,1],'3/4':[1,1,1],'4/4':[1,1,1,1],'5/4':[1,1,1,1,1],'6/8':[1.5,1.5],'5/8':[1,1.5],'7/8':[1,1,1.5]},MIX=['2/4','3/4','4/4','5/8','6/8','7/8'];
+const SIG={'3/8':[1.5],'2/4':[1,1],'3/4':[1,1,1],'4/4':[1,1,1,1],'5/4':[1,1,1,1,1],'6/8':[1.5,1.5],'5/8':[1,1.5],'7/8':[1,1,1.5]},MIX=['2/4','3/4','4/4','5/8','6/8','7/8'];
 const LVL={
  easy:{hi:74,step:[-1,-1,1,1,0,2,-2],leap:3,chrom:0,set:{r:{h:1,q:1,e:0,dot:0,s:0,rest:0},ties:0,tonal:1,time:'4/4',bars:4,tempo:60}},
  hard:{hi:81,step:[-3,-2,-1,-1,0,1,1,2,3],leap:5,chrom:0,set:{r:{h:1,q:1,e:1,dot:1,s:0,rest:1},ties:0,tonal:1,time:'4/4',bars:8,tempo:72}},
@@ -1836,7 +2002,7 @@ function parseJ(txt){
  if(!notes.length)return null;const bars=Math.ceil(t/len-1e-9);
  return meas({...o,time:sig,r:{...o.r},notes,bars,dyn:Array(bars).fill('mf'),B:g.length,M:Array.from({length:bars},(_,b)=>({n:sn,d:sd,g,st:b*len,len}))})}
 const LETs=[0,0,1,1,2,3,3,4,4,5,5,6],LETf=[0,1,1,2,2,3,4,4,5,5,6,6],BLK=[1,3,6,8,10],CLEF={treble:{bot:30,sh:0},alto:{bot:24,sh:1},bass:{bot:18,sh:2}};
-const useFlat=sc=>!!sc.tonal&&((sc.mode==='min'&&'DGCF'.includes(sc.key))||(sc.mode!=='min'&&sc.key==='F'));
+const useFlat=sc=>sc.ks!=null?sc.ks<0:!!sc.tonal&&((sc.mode==='min'&&'DGCF'.includes(sc.key))||(sc.mode!=='min'&&sc.key==='F'));
 const spell=(m,flat)=>{const pc=((m%12)+12)%12,b=BLK.includes(pc);return{dn:(Math.floor(m/12)-1)*7+(flat?LETf:LETs)[pc],acc:b?(flat?-1:1):0}};
 function clefSvg(type,x,y0,s){
  if(type==='bass')return `<g fill="currentColor" stroke="currentColor"><circle cx="${x+5}" cy="${y0+s}" r="2.7" stroke="none"/><path d="M${x+3} ${y0+s}c0 -8 14 -9 15 1c1 10 -8 17 -16 21" fill="none" stroke-width="2.3" stroke-linecap="round"/><circle cx="${x+24}" cy="${y0+s/2}" r="1.6" stroke="none"/><circle cx="${x+24}" cy="${y0+1.5*s}" r="1.6" stroke="none"/></g><text x="${x+8}" y="${y0-5}" font-size="8" fill="currentColor">15</text>`;
@@ -1852,25 +2018,25 @@ function restSvg(d,x,y0,s){
  return fl(y0+1.5*s)+fl(y0+2.5*s-1)+`<path d="M${x+3.4} ${y0+1.5*s-.6}L${x-1.6} ${y0+4.2*s}" stroke-width="1.4"/>`}
 function staff(sc){meas(sc);
  const cf=CLEF[sc.clef]||CLEF.treble,flat=useFlat(sc),N=sc.notes,byBar=sc.M.map((_,b)=>N.map((n,i)=>i).filter(i=>N[i].bar===b)),
-  per=Math.max(...byBar.map(a=>a.length))>8?1:2,sys=Math.ceil(sc.bars/per),W=360,X0=42,Wm=(W-X0-6)/per,s=7,SHH=122;
+  per=Math.max(...byBar.map(a=>a.length))>8?1:2,sys=Math.ceil(sc.bars/per),W=360,X0=42+(sc.ks?Math.abs(sc.ks)*7+4:0),Wm=(W-X0-6)/per,s=7,SHH=122;
  let h=`<svg viewBox="0 0 ${W} ${sys*SHH}" class="staff">`,beams='',ties='';const ps=[];
  for(let k=0;k<sys;k++){const y0=k*SHH+50;
   for(let i=0;i<5;i++)h+=`<path class="sl" d="M8 ${y0+i*s}H${W-6}"/>`;
-  h+=`<path class="sl" d="M8 ${y0}V${y0+4*s}"/>`+clefSvg(sc.clef,11,y0,s);
+  h+=`<path class="sl" d="M8 ${y0}V${y0+4*s}"/>`+clefSvg(sc.clef,11,y0,s)+ksSvg(sc,cf,y0,s);if(k===0&&sc.tm)h+=`<text class="tmk" x="12" y="${y0-32}">${sc.tm}</text>`;
   for(let j=0;j<per;j++){const b=k*per+j;if(b>=sc.bars)break;const mx=X0+j*Wm,M=sc.M[b],pm=sc.M[b-1],ts=!pm||pm.n!==M.n||pm.d!==M.d,pad=ts?24:9;
-   h+=`<rect class="mr" data-m="${b}" x="${mx}" y="${y0-22}" width="${Wm}" height="${4*s+46}" rx="6"/><path class="sl" d="M${mx+Wm} ${y0}V${y0+4*s}"/><text class="dy" x="${mx+4}" y="${y0+4*s+34}">${sc.dyn[b]}</text>`;
+   h+=`<rect class="mr" data-m="${b}" x="${mx}" y="${y0-22}" width="${Wm}" height="${4*s+46}" rx="6"/><path class="sl" d="M${mx+Wm} ${y0}V${y0+4*s}"/><text class="dy" x="${mx+4}" y="${y0+4*s+34}">${sc.mk?'':sc.dyn[b]}</text>`;
    if(ts)h+=`<text x="${mx+6}" y="${y0+2*s}" class="ts">${M.n}</text><text x="${mx+6}" y="${y0+4*s}" class="ts">${M.d}</text>`;
    const ids=byBar[b],wt=ids.map(i=>1+.9*N[i].d),tot=wt.reduce((a,c)=>a+c,0)||1,st={};let cum=0;
-   ids.forEach((i,q)=>{const n=N[i];if(n.r){ps[i]={x:mx+pad+7+cum/tot*(Wm-pad-12),y:y0+2*s,dn:cf.bot+4,y0,ac:'',up:true,k,rest:1};cum+=wt[q];return}const sp=spell(n.m,flat),dn=sp.dn-7*cf.sh,cur=st[dn]||0;let ac='';
+   ids.forEach((i,q)=>{const n=N[i];if(n.r){ps[i]={x:mx+pad+7+cum/tot*(Wm-pad-12),y:y0+2*s,dn:cf.bot+4,y0,ac:'',up:true,k,rest:1};cum+=wt[q];return}const sp=spell(n.m,flat),dn=sp.dn-7*cf.sh,cur=st[dn]!=null?st[dn]:ksAcc(sc,dn);let ac='';
     if(!n.tie&&sp.acc!==cur)ac=sp.acc>0?'♯':sp.acc<0?'♭':'♮';st[dn]=sp.acc;
     ps[i]={x:mx+pad+7+cum/tot*(Wm-pad-12),y:y0+4*s-(dn-cf.bot)*s/2,dn,y0,ac,up:dn<cf.bot+4,k};cum+=wt[q]});
    /* beams: runs of short notes inside one beat group */
    let gs=M.st;M.g.forEach(gl=>{const ge=gs+gl;let run=[];const flush=()=>{if(run.length>1){const up=run.reduce((a,i)=>a+ps[i].dn,0)/run.length<cf.bot+4,
       ty=up?Math.min(...run.map(i=>ps[i].y))-25:Math.max(...run.map(i=>ps[i].y))+25,sx=i=>ps[i].x+(up?4.3:-4.3),d2=up?5.5:-5.5;
      run.forEach(i=>{ps[i].up=up;ps[i].ty=ty;ps[i].bm=1});beams+=`<path d="M${sx(run[0])} ${ty}H${sx(run[run.length-1])}" stroke-width="3.6"/>`;
-     run.forEach((i,q)=>{if(N[i].d!==.25)return;const nx=run[q+1],pv=run[q-1];
-      if(nx!=null&&N[nx].d===.25)beams+=`<path d="M${sx(i)} ${ty+d2}H${sx(nx)}" stroke-width="3.2"/>`;
-      else if(pv==null||N[pv].d!==.25)beams+=`<path d="M${sx(i)} ${ty+d2}h${nx!=null?7:-7}" stroke-width="3.2"/>`})}run=[]};
+     run.forEach((i,q)=>{if(N[i].d>.3)return;const nx=run[q+1],pv=run[q-1];
+      if(nx!=null&&N[nx].d<.3)beams+=`<path d="M${sx(i)} ${ty+d2}H${sx(nx)}" stroke-width="3.2"/>`;
+      else if(pv==null||N[pv].d>.3)beams+=`<path d="M${sx(i)} ${ty+d2}h${nx!=null?7:-7}" stroke-width="3.2"/>`})}run=[]};
     ids.forEach(i=>{const n=N[i];if(n.t>=gs-1e-9&&n.t<ge-1e-9){if(n.d<1&&!n.r)run.push(i);else flush()}});flush();gs=ge})}}
  N.forEach((n,i)=>{const p=ps[i],x=p.x,y=p.y,cf2=cf.bot,Y=d=>p.y0+4*s-(d-cf2)*s/2;
   if(n.r){h+=`<g class="rs" data-i="${i}" fill="currentColor" stroke="currentColor">${restSvg(n.d,x,p.y0,s)}</g>`;return}
@@ -1881,19 +2047,19 @@ function staff(sc){meas(sc);
   g+=`<ellipse cx="${x}" cy="${y}" rx="4.6" ry="3.3" transform="rotate(-20 ${x} ${y})" fill="${n.d>=2?'none':'currentColor'}" stroke-width="1.4"/>`;
   const up=p.up,sx=up?x+4.3:x-4.3,ey=p.bm?p.ty:(up?y-25:y+25);
   if(n.d<4)g+=`<path d="M${sx} ${y}V${ey}" stroke-width="1.3"/>`;
-  if(!p.bm&&n.d<1){const fl=o=>`<path d="M${sx} ${ey+o}q${up?'7 6 4 15':'7 -6 4 -15'}" fill="none" stroke-width="1.5"/>`;g+=fl(0);if(n.d===.25)g+=fl(up?5:-5)}
+  if(!p.bm&&n.d<1){const fl=o=>`<path d="M${sx} ${ey+o}q${up?'7 6 4 15':'7 -6 4 -15'}" fill="none" stroke-width="1.5"/>`;g+=fl(0);if(n.d<.3)g+=fl(up?5:-5)}
   if(n.d===1.5||n.d===3||n.d===.75)g+=`<circle cx="${x+8.5}" cy="${y-((p.dn-cf2)%2?0:s/2)}" r="1.5" stroke="none"/>`;
   h+=g+'</g>';
   if(n.tie){const q=ps[i-1],o=q.up?8:-8,arc=(x1,x2,yy)=>`<path d="M${x1} ${yy+o*.8}Q${(x1+x2)/2} ${yy+o*1.9} ${x2} ${yy+o*.8}"/>`;
    ties+=q.k===p.k?arc(q.x+3,x-3,y):arc(q.x+3,W-8,q.y)+arc(X0-2,x-3,y)}});
- return h+`<g stroke="currentColor" fill="none" stroke-linecap="butt">${beams}</g><g stroke="currentColor" fill="none" stroke-width="1.4">${ties}</g></svg>`}
+ return h+`<g stroke="currentColor" fill="none" stroke-linecap="butt">${beams}</g><g stroke="currentColor" fill="none" stroke-width="1.4">${ties}</g>${sc.et?etMarks(sc,ps,cf,s,W,X0):''}</svg>`}
 const KN=['C','♭D','D','♭E','E','F','♯F','G','♭A','A','♭B','B'];
-function jRef(sc){return 60+TON[sc.key]+(sc.mode==='min'?3:0)}
+function jRef(sc){return sc.jref!=null?sc.jref:60+TON[sc.key]+(sc.mode==='min'?3:0)}
 function jian(sc){meas(sc);
  const ref=jRef(sc),N=sc.notes,M0=sc.M[0];
- const cell=(i,n)=>{if(n.r)return `<span class="jc rs ${n.d===.25?'u1 u2':n.d===.5?'u1':''}" data-i="${i}"><span class="hi"></span><span class="d">0</span><span class="ul"></span><span class="lo"></span></span>`;const o=Math.floor((n.m-ref)/12),sm=((n.m-ref)%12+12)%12,g=JP[sm],acc=g.length>1?g[0]:'',dg=g.slice(-1),
-   u=n.d===.25?'u1 u2':(n.d===.5||n.d===.75)?'u1':'',dot=(n.d===1.5||n.d===.75)?'<span class="dt">·</span>':'';
-  return `<span class="jc nt ${u}${n.tie?' tie':''}" data-i="${i}"><span class="hi">${o>0?'•'.repeat(o):''}</span><span class="d">${acc?`<small>${acc}</small>`:''}${dg}${dot}</span><span class="ul"></span><span class="lo">${o<0?'•'.repeat(-o):''}</span></span>`};
+ const cell=(i,n)=>{if(n.r)return `<span class="jc rs ${n.d<.3?'u1 u2':n.d<1?'u1':''}" data-i="${i}"><span class="hi"></span><span class="d">0</span><span class="ul"></span><span class="lo"></span></span>`;const o=Math.floor((n.m-ref)/12),sm=((n.m-ref)%12+12)%12,g=JP[sm],acc=g.length>1?g[0]:'',dg=g.slice(-1),
+   u=n.d<.3?'u1 u2':n.d<1?'u1':'',dot=(n.d===1.5||n.d===.75)?'<span class="dt">·</span>':'';
+  return `<span class="jc nt ${u}${n.tie?' tie':''}" data-i="${i}"${n.a&&jA(n.a)?` data-a="${jA(n.a)}"`:''}><span class="hi">${o>0?'•'.repeat(o):''}</span><span class="d">${acc?`<small>${acc}</small>`:''}${dg}${dot}</span><span class="ul"></span><span class="lo">${o<0?'•'.repeat(-o):''}</span></span>`};
  const dash='<span class="jc dash"><span class="hi"></span><span class="d">–</span><span class="ul"></span><span class="lo"></span></span>';
  let h=`<div class="jh"><span>1=${KN[(ref%12+12)%12]}</span><span>${M0.n}/${M0.d}</span>${sc.mode==='min'?`<span class="mut">${sc.key} ${t('mMin')}</span>`:''}</div><div class="jg">`;
  for(let b=0;b<sc.bars;b++){const M=sc.M[b],pm=sc.M[b-1],ts=b>0&&(pm.n!==M.n||pm.d!==M.d),ids=N.map((_,i)=>i).filter(i=>N[i].bar===b);
@@ -1912,7 +2078,7 @@ function show(){if(SC){SC.clef=O().clef}$('#dSong').hidden=!(SC&&SC.title);$('#d
 const headI=i=>{const N=SC.notes;while(i>0&&N[i].tie)i--;return i},prevA=i=>{const N=SC.notes;i=headI(i)-1;while(i>=0&&(N[i].r||N[i].tie)){if(N[i].tie)i=headI(i);else i--}return i<0?-1:headI(i)};
 function judge(R,i){const N=SC.notes;if(N[i].r)return null;i=headI(i);const r=R[i];if(!r)return null;const pi=prevA(i),q=pi>=0?R[pi]:null,ex=.25;
  const tOk=Math.abs(r.dt)<=ex*60/SC.tempo*1000;
- return {p:Math.abs(r.c)<=30,r:q?Math.abs((r.rel-q.rel)-(N[i].t-N[pi].t))<=ex:tOk}}
+ return {p:Math.abs(r.c)<=(/[tw]/.test(N[i].a||'')?120:30),r:q?Math.abs((r.rel-q.rel)-(N[i].t-N[pi].t))<=ex:tOk}}
 function paint(R,fin){const run=P&&P.on;
  $$('#score .nt').forEach(g=>{const i=+g.dataset.i;let c='';if(R){const j=judge(R,i);c=j?(j.p&&j.r?'ok':j.p||j.r?'warn':'miss'):(fin||(run&&i<P.idx)?'miss':'')}
   g.classList.remove('ok','warn','miss');c&&g.classList.add(c)});
@@ -1944,7 +2110,7 @@ function stopDemo(){if(!DM)return;cancelAnimationFrame(DM.raf);DM.nodes.forEach(
  $$('#score .now').forEach(e=>e.classList.remove('now'));$$('#score [data-m]').forEach(e=>e.classList.remove('cur'));$('#dPos').textContent='';demoBtn()}
 async function demo(){if(DM){stopDemo();return}if(!SC)return;if(P&&P.on)stopDrill();const a=ctx();if(a.state==='suspended')await a.resume();meas(SC);const BK=await erhuBank(a),EB=BK?null:await erhuBuf(a);
  const spb=60/SC.tempo,t0=a.currentTime+.3,out=a.createGain(),nodes=[],DY={p:.09,mp:.14,mf:.2,f:.27};out.gain.value=.9;out.connect(a.destination);
- SC.notes.forEach(n=>{if(n.r||n.tie)return;const st=t0+n.t*spb,du=(n.len||n.d)*spb,en=st+Math.max(.06,du-.03),f=S.ref*Math.pow(2,(n.m-69)/12),v=DY[SC.dyn[n.bar]]||.18,at=Math.min(.07,du*.3);
+ const one=(mm,st,du,v)=>{const en=st+Math.max(.06,du-.03),f=S.ref*Math.pow(2,(mm-69)/12),at=Math.min(.07,du*.3);
   if(BK){bankNote(a,out,BK,f,st,du,v,nodes);return}
   const g=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(5200,f*6);lp.Q.value=.9;
   g.gain.setValueAtTime(.0001,st);g.gain.linearRampToValueAtTime(v,st+at);g.gain.setValueAtTime(v,Math.max(st+at,en-.07));g.gain.linearRampToValueAtTime(.0001,en);
@@ -1952,7 +2118,13 @@ async function demo(){if(DM){stopDemo();return}if(!SC)return;if(P&&P.on)stopDril
   if(EB){const x=a.createBufferSource();x.buffer=EB;x.loop=true;x.loopStart=ERHU_LOOP[0];x.loopEnd=ERHU_LOOP[1];x.playbackRate.value=f/ERHU_F0;if(x.detune)ld.connect(x.detune);
    const xg=a.createGain();xg.gain.value=3.2;lp.frequency.value=9000;x.connect(xg).connect(lp);x.start(st);x.stop(en+.05);nodes.push(x)}
   else [['sawtooth',0,1],['square',7,.3]].forEach(([ty,dt,lv])=>{const x=a.createOscillator(),xg=a.createGain();x.type=ty;x.frequency.value=f;x.detune.value=dt;ld.connect(x.detune);xg.gain.value=lv;x.connect(xg).connect(lp);x.start(st);x.stop(en+.05);nodes.push(x)});
-  lp.connect(g).connect(out);lfo.start(st);lfo.stop(en+.05);nodes.push(lfo)});
+  lp.connect(g).connect(out);lfo.start(st);lfo.stop(en+.05);nodes.push(lfo)};
+ SC.notes.forEach(n=>{if(n.r||n.tie)return;let st=t0+n.t*spb,du=(n.len||n.d)*spb;const A=n.a||'',v=n.v!=null?.2*Math.pow(n.v*127/80,1.6):(DY[SC.dyn[n.bar]]||.18);
+  if(n.g!=null){const gd=Math.min(.09,du*.3);one(n.g,st,gd+.02,v*.8);st+=gd;du-=gd}
+  if(A.includes('.'))du=Math.max(.07,du*.5);
+  if(A.includes('t')){const up=upN(n.m),sg=Math.max(.055,Math.min(.09,spb/8));let x=st,k=0;while(x+sg<st+du-.03){one(k%2?up:n.m,x,sg+.012,k%2?v*.85:v);x+=sg;k++}one(n.m,x,st+du-x,v);return}
+  if(A.includes('w')){const sg=Math.min(.07,du/4);one(n.m,st,sg+.01,v);one(upN(n.m),st+sg,sg+.01,v*.85);one(n.m,st+2*sg,du-2*sg,v);return}
+  one(n.m,st,du,A.includes('>')?v*1.25:v)});
  if(O().gClick)SC.M.forEach(M=>{let q=0;M.g.forEach((g,i)=>{nodes.push(click(t0+(M.st+q)*spb,i,1));q+=g})});
  const L=SC.notes[SC.notes.length-1],end=t0+(L.t+L.d)*spb;DM={t0,spb,cur:-2,nodes,out};demoBtn();$('#score').scrollTop=0;
  try{$('#score').closest('.card').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
@@ -1973,7 +2145,7 @@ function close_(){const g=P.seg;P.seg=null;if(!g||g.end-g.st<.08||g.ms.length<4)
  if(pv&&pv.m===mr&&rel<pv.t+(pv.len||pv.d)-.3)return;
  let bj=-1,bc=9;for(let j=P.idx,c=0;j<N.length&&c<3;j++){if(N[j].tie||N[j].r)continue;c++;const co=Math.abs(N[j].m-mr)+Math.abs(N[j].t-rel)*1.5;if(co<bc){bc=co;bj=j}}
  if(bj<0)return;
- const r=P.res[bj]={dt:(rel-N[bj].t)*P.spb*1000,rel,c:(m-N[bj].m)*100,db:g.pk>0?20*Math.log10(g.pk):-99};P.last=bj;P.idx=bj+1;while(N[P.idx]&&(N[P.idx].tie||N[P.idx].r))P.idx++;
+ const r=P.res[bj]={dt:(rel-N[bj].t)*P.spb*1000,rel,c:(m-N[bj].m)*100,db:g.pk>0?20*Math.log10(g.pk):-99,len:g.end-g.st,sd:sdv(g.ms)*100,dr:drift(g.ms)*100};P.last=bj;P.idx=bj+1;while(N[P.idx]&&(N[P.idx].tie||N[P.idx].r))P.idx++;
  live(`${t('bar')} ${N[bj].bar+1}/${SC.bars} · ${dtT(r.dt)} · ${r.c>0?'+':''}${Math.round(r.c)}¢`);paint(P.res)}
 function scoreScroll(b,st){if(st.bar===b)return;st.bar=b;const sc=$('#score'),el=sc.querySelector(`[data-m="${b}"]`);if(!el||sc.scrollHeight<=sc.clientHeight+2)return;
  const top=b===0?0:el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-4;if(Math.abs(top-sc.scrollTop)>3)sc.scrollTo({top:Math.max(0,top),behavior:'smooth'})}
@@ -2001,10 +2173,10 @@ const getH=()=>{try{return JSON.parse(localStorage.getItem('erhu_hist')||'[]')}c
 function report(R){const N=SC.notes,A=N.map((_,i)=>i).filter(i=>!N[i].tie&&!N[i].r),J=A.map(i=>judge(R,i)),got=J.filter(Boolean).length,box=$('#rep');box.hidden=false;
  if(!got){box.innerHTML=`<p class="mut" style="margin:0">${t('noSound')}</p>`;return}
  const pc=f=>Math.round(100*J.filter(j=>j&&f(j)).length/A.length),ds=R.filter(Boolean).map(r=>r.dt),dt=ds.reduce((a,b)=>a+b,0)/ds.length,xs=[],ys=[];
- R.forEach((r,i)=>{if(r&&r.db>-90){xs.push(LV.indexOf(SC.dyn[N[i].bar]));ys.push(r.db)}});const r=pr(xs,ys),rs={pitch:pc(j=>j.p),rhythm:pc(j=>j.r),dt:Math.round(dt),n:A.length,got};
+ R.forEach((r,i)=>{if(r&&r.db>-90){xs.push(N[i].v!=null?N[i].v:LV.indexOf(SC.dyn[N[i].bar]));ys.push(r.db)}});const r=pr(xs,ys),rs={pitch:pc(j=>j.p),rhythm:pc(j=>j.r),dt:Math.round(dt),n:A.length,got};
  const row=(k,v)=>`<div class="m"><span>${t(k)}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}%</b></div>`;
  box.innerHTML=`<p class="lbl">${t('rRep')}</p>${row('rPitch',rs.pitch)}${row('rRhythm',rs.rhythm)}<p>${t('rTime')}：${dtT(dt)}</p>`+(r==null?'':`<p>${t('rDyn')}：${r>.3?t('dynOk'):t('dynLow')}</p>`)+`<p class="mut" style="margin-bottom:0;font-size:.8125rem">${t('got')} ${got}/${A.length} · ${t('saved')}</p>`;
- setH([{id:Date.now(),sc:SC,rs},...getH()].slice(0,30));histUI();afterReport(rs);LH('drill',rs);if(PL&&$('#v-play').classList.contains('on')&&!PL.lesson){const sc=Math.round((rs.pitch+rs.rhythm)/2),x=songXP(PL.key,sc);plUI();if(x)setTimeout(()=>gainXP(x),400)}}
+ setH([{id:Date.now(),sc:SC,rs},...getH()].slice(0,30));histUI();if(SC.et)etTeach(R,rs,r);else afterReport(rs);LH('drill',rs);if(PL&&$('#v-play').classList.contains('on')&&!PL.lesson&&!PL.et){const sc=Math.round((rs.pitch+rs.rhythm)/2),x=songXP(PL.key,sc);plUI();if(x)setTimeout(()=>gainXP(x),400)}}
 const LVK={easy:'lvE',hard:'lvH',pro:'lvP',chal:'lvC'};
 function histUI(){const H=getH();$('#hist').innerHTML=H.length?H.map(x=>`<div class="li" data-h="${x.id}" style="cursor:pointer"><span class="t"><b>${x.sc.key} ${t({maj:'mMaj',min:'mMin',pen:'mPen'}[x.sc.mode]||'mMaj')} · ${x.sc.time==='mix'?t('tMix'):x.sc.time}${x.sc.level?' · '+t(LVK[x.sc.level]||'lvE'):''}</b><br><span class="mut" style="font-size:.8125rem">${new Date(x.id).toLocaleDateString(S.lang)} · ${t('rPitch')} ${x.rs.pitch}% · ${t('rRhythm')} ${x.rs.rhythm}%</span></span><button class="x" data-d="${x.id}" aria-label="delete">×</button></div>`).join(''):`<div class="li mut">${t('histEmpty')}</div>`;$('#hClr').hidden=!H.length}
 function syncD(){const o=O();$$('#dNt button').forEach(b=>b.classList.toggle('sel',b.dataset.v===o.nt));$$('#dTon button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===+o.tonal));
@@ -3704,17 +3876,148 @@ function songBest(k){return (S.songBest||{})[k]||0}
 function openSong(key,auto){const v=SONGS[key];if(!v)return;if(LS&&LS.tool)lbHide();PL={key,slow:PL&&PL.key===key?PL.slow:0,lesson:0};const o=O();if(o.gClick==null)o.gClick=1;save();
  songLoad(key,plTempo());view('play');if(auto)setTimeout(()=>{if($('#v-play').classList.contains('on')&&!(P&&P.on))startDrill()},450)}
 const plTempo=()=>{const v=SONGS[PL.key];return PL.slow?Math.round(v.tempo*.75/5)*5:v.tempo};
-function plUI(){if(!PL)return;const v=SONGS[PL.key]||{};$('#plTitle').textContent=v.n||'';$('#plIntro').textContent=v.intro||'';$('#plIntro').hidden=!v.intro;
+function plUI(){if(!PL)return;$('#plHalf').hidden=$('#plNt').hidden=$('#plEt').hidden=!PL.et;if(PL.et){etPlUI();return}const v=SONGS[PL.key]||{};$('#plTitle').textContent=v.n||'';$('#plIntro').textContent=v.intro||'';$('#plIntro').hidden=!v.intro;
  $('#plBackT').textContent=t(PL.lesson?'backLesson':'nSongs');$('#plOpt').hidden=!!PL.lesson;
  $$('#plSpd button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===PL.slow));$('#plGuide').checked=!!O().gClick;
  const bs=songBest(PL.key);$('#plBest').textContent=bs?t('plBest').replace('{n}',bs):'';$('#plBest').hidden=!bs||!!PL.lesson}
-$$('#plSpd button').forEach(b=>b.onclick=()=>{PL.slow=+b.dataset.v;songLoad(PL.key,plTempo());plUI()});
+$$('#plSpd button').forEach(b=>b.onclick=()=>{PL.slow=+b.dataset.v;if(PL.et)etLoadSC();else songLoad(PL.key,plTempo());plUI()});
+$$('#plNt button').forEach(b=>b.onclick=()=>{O().nt=b.dataset.v;save();syncD();show();plUI()});
 $('#plGuide').onchange=e=>{const o=O();o.gClick=o.gPos=e.target.checked?1:0;save();syncD()};
-$('#plBack').onclick=()=>{if(PL&&PL.lesson&&LS)view('lesson');else view('songs')};
+$('#plBack').onclick=()=>{if(PL&&PL.lesson&&LS)view('lesson');else view(PL&&PL.et?'etude':'songs')};
 const DMV=[];function placeDrill(w){if(!DMV.length)[$('#score').closest('.card'),$('#dDemo'),$('#dGo'),$('#live').closest('.card'),$('#rep')].forEach(n=>DMV.push([n,n.parentNode,n.nextSibling]));
  if(w==='play'){const sl=['#plA','#plB','#plB','#plD','#plE'];DMV.forEach(([n],i)=>$(sl[i]).appendChild(n))}
  else if(DMV[0][0].parentNode!==DMV[0][1])[...DMV].reverse().forEach(([n,p,nx])=>p.insertBefore(n,nx))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)openSong(b.dataset.sg,!!b.dataset.auto)});
+/* ---- 美斯特二胡老師：練習曲（資料由 etudes/compose.py 產生） ---- */
+let ETD=null,etP=null,ETF=0;
+function etLoad(){if(ETD)return Promise.resolve(ETD);if(!etP)etP=fetch('etudes/etudes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{ETD=j.etudes;return ETD}).catch(()=>{etP=null;return null});return etP}
+const etFr=x=>Array.isArray(x)?x[0]/x[1]:x;
+const KSMAJ={'0':0,'1':7,'2':2,'3':9,'4':4,'5':11,'-1':5,'-2':10,'-3':3,'-4':8};
+const TECHK={fast:'eqFast',slow:'eqSlow',slur:'eqSlur',det:'eqDet',stac:'eqStac',acc:'eqAcc',tr:'eqTr',mo:'eqMo',gr:'eqGr',trip:'eqTrip',sext:'eqSext',chrom:'eqChrom',shift:'eqShift',mix:'eqMix',dyn:'eqDyn',tie:'eqTie',rest:'eqRest'};
+const TECHO=['fast','slow','slur','det','stac','acc','tr','mo','gr','trip','sext','chrom','shift','mix','dyn','tie','rest'];
+const etTitle=e=>t('etTitle').replace('{n}',e.no),etKey=e=>e.key+' '+t('etM_'+e.mode),etTech=e=>TECHO.filter(x=>e.tech.includes(x)).map(x=>t(TECHK[x]));
+const sdv=a=>{if(!a||!a.length)return 0;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)};
+const drift=a=>{if(!a||a.length<6)return 0;const k=Math.max(2,Math.floor(a.length/3));return med(a.slice(-k))-med(a.slice(0,k))};
+const upN=m=>{if(SC&&SC.ks!=null){const tp=KSMAJ[SC.ks]||0,sc=[0,2,4,5,7,9,11].map(x=>(x+tp)%12);for(const q of [1,2])if(sc.includes((m+q)%12))return m+q}return m+2};
+const jA=a=>(a.includes('>')?'>':'')+(a.includes('t')?'tr':'')+(a.includes('w')?'∽':'')+(a.includes('.')?'▾':'');
+function ksAcc(sc,dn){const K=sc.ks;if(!K)return 0;const L=((dn%7)+7)%7,ord=K>0?[3,0,4,1,5,2,6]:[6,2,5,1,4,0,3];return ord.slice(0,Math.abs(K)).includes(L)?(K>0?1:-1):0}
+function ksSvg(sc,cf,y0,s){const K=sc.ks;if(!K)return'';const pos=(K>0?[38,35,39,36,33,37,34]:[34,37,33,36,32,35,31]).slice(0,Math.abs(K));
+ return pos.map((d,q)=>{const dn=d-7*cf.sh,y=y0+4*s-(dn-cf.bot)*s/2;return `<text x="${37+q*7}" y="${y+4}" font-size="13" fill="currentColor">${K>0?'♯':'♭'}</text>`}).join('')}
+function etSC(e,tempo){
+ const M=[];let st=0;e.meters.forEach(x=>{const g=SIG[x]||SIG['4/4'],[n,d]=x.split('/').map(Number),len=g.reduce((a,c)=>a+c,0);M.push({n,d,g,st,len});st+=len});
+ let cum=0,b=0,pm=69;
+ const notes=e.notes.map(r=>{const d=etFr(r[1]),t=Math.round(cum*960)/960;while(b<M.length-1&&t>=M[b+1].st-1e-6)b++;cum+=d;const a=r[3]||'';
+  if(a==='r')return{m:pm,d,t,bar:b,r:1};pm=r[0];const n={m:r[0],d,t,bar:b,v:r[2]/127,a};if(a.includes('~'))n.tie=1;if(r[4])n.g=r[4];return n});
+ const dyn=Array(M.length).fill('');e.marks.forEach(([i,x])=>{const n=notes[i];if(n&&!dyn[n.bar])dyn[n.bar]=x});
+ const kp=KSMAJ[String(e.ks)];
+ return meas({key:e.key,mode:e.mode==='min'?'min':'maj',tonal:1,time:e.time,tempo:tempo||e.tempo,notes,dyn,M,B:M[0].g.length,bars:M.length,
+  ks:e.ks,jref:60+(kp!=null?kp:TON[e.key]||0),mk:e.marks,hp:e.hp,title:etTitle(e),et:e.id,tm:e.tempoMark+(tempo&&tempo!==e.tempo?` → ♩=${tempo}`:''),r:{...O().r},clef:O().clef})}
+/* 五線譜上的表情與演奏記號 */
+function etMarks(sc,ps,cf,s,W,X0){const N=sc.notes;let h='';const Yd=(p,d)=>p.y0+4*s-(d-cf.bot)*s/2;
+ const seg=(pa,pb,fn)=>{if(!pa||!pb)return;if(pa.k===pb.k)fn(pa.x,pb.x,pa.y0,pa,pb,0);else{fn(pa.x,W-8,pa.y0,pa,null,1);fn(X0,pb.x,pb.y0,null,pb,2)}};
+ const mkI=new Set((sc.mk||[]).map(m=>m[0]));
+ (sc.mk||[]).forEach(([i,x])=>{const p=ps[i];if(p)h+=`<text class="dy" x="${p.x-7}" y="${p.y0+4*s+34}">${x}</text>`});
+ (sc.hp||[]).forEach(([a,b,c])=>{seg(ps[a],ps[b],(x1,x2,y0,qa,qb,part)=>{if(qa&&mkI.has(a))x1+=20;if(x2-x1<10)return;const y=y0+4*s+30,o=6,cr=c==='<',
+   w1=cr?(part===2?o*.5:0):(part===2?o*.5:o),w2=cr?(part===1?o*.5:o):(part===1?o*.5:0);
+   h+=`<path class="hp" d="M${x1} ${y-w1}L${x2} ${y-w2}M${x1} ${y+w1}L${x2} ${y+w2}"/>`})});
+ let sa=-1;N.forEach((n,i)=>{const A=n.a||'';if(A.includes('('))sa=i;if(A.includes(')')&&sa>=0&&sa<i){const a0=sa,pa=ps[a0],up=pa.up;
+   seg(pa,ps[i],(x1,x2,y0,qa,qb)=>{const kk=(qa||qb).k,ys=[];for(let j=a0;j<=i;j++){const p=ps[j];if(p&&!N[j].r&&p.k===kk)ys.push(p.y)}if(!ys.length)return;
+    const yy=up?Math.max(...ys)+9:Math.min(...ys)-9,dd=up?6:-6;h+=`<path class="slr" d="M${x1+2} ${yy}Q${(x1+x2)/2} ${yy+dd*1.7} ${x2-2} ${yy}"/>`});sa=-1}});
+ N.forEach((n,i)=>{if(n.r||n.tie)return;const p=ps[i],A=n.a||'';if(!p)return;const up=p.up,x=p.x;let off=up?9:-9;
+  if(A.includes('.')){h+=`<circle cx="${x}" cy="${p.y+off}" r="1.6" fill="currentColor"/>`;off+=up?6:-6}
+  if(A.includes('>')){const yy=p.y+off+(up?4:-4);h+=`<path class="art" d="M${x-4} ${yy-3}L${x+4} ${yy}L${x-4} ${yy+3}"/>`}
+  const top=Math.min(p.y0-10,p.y-(up?32:13));
+  if(A.includes('t'))h+=`<text class="trk" x="${x-6}" y="${top}">tr</text>`;
+  if(A.includes('w'))h+=`<path class="art" d="M${x-7} ${top-2}l2.3-3l2.3 3l2.3-3l2.3 3l2.3-3"/>`;
+  if(n.g!=null){const sp=spell(n.g,useFlat(sc)),yg=Yd(p,sp.dn-7*cf.sh),gx=x-(p.ac?24:13);
+   h+=`<g class="grc"><ellipse cx="${gx}" cy="${yg}" rx="3.1" ry="2.2" transform="rotate(-20 ${gx} ${yg})" fill="currentColor"/><path d="M${gx+2.9} ${yg}V${yg-15}M${gx+.5} ${yg-6}l5-5"/></g>`}});
+ let run=[],sum=0;const flushT=()=>{if(run.length>1){const xs=run.map(i=>ps[i].x),p0=ps[run[0]],up=p0.up,
+   yy=p0.bm?(up?p0.ty-5:p0.ty+12):(up?Math.min(...run.map(i=>ps[i].y))-30:Math.max(...run.map(i=>ps[i].y))+36);
+   h+=`<text class="tpl" x="${(xs[0]+xs[xs.length-1])/2-3}" y="${yy}">${run.length}</text>`}run=[];sum=0};
+ N.forEach((n,i)=>{if(n.r||!(n.a||'').includes('3')){if(run.length)flushT();return}run.push(i);sum+=n.d;if(sum>.999)flushT()});
+ return h}
+/* 列表 */
+const etBestOf=id=>(S.etBest||{})[id]||0;
+async function etUI(){const box=$('#etCards');
+ $('#etLv').innerHTML=[0,1,2,3,4,5,6].map(l=>`<button data-v="${l}" class="${ETF===l?'sel':''}">${l?t('etLvN').replace('{n}',l):t('etAll')}</button>`).join('');
+ if(!ETD){box.innerHTML=`<p class="mut">${t('etLoading')}</p>`;await etLoad();if(!ETD){box.innerHTML=`<p class="mut">${t('etFail')}</p>`;return}}
+ box.innerHTML=[1,2,3,4,5,6].filter(l=>!ETF||ETF===l).map(l=>{const es=ETD.filter(e=>e.lv===l);if(!es.length)return'';
+  return `<p class="lbl" style="margin-top:.9rem">${t('etLvN').replace('{n}',l)} · ${t('etL'+l)}</p>`+es.map(e=>{const bs=etBestOf(e.id);
+   return `<div class="sgc"><div class="sgh"><b>${esc(etTitle(e))}</b><span class="lvd" title="${t('etDiff')}">${'★'.repeat(e.lv)}${'☆'.repeat(6-e.lv)}</span></div>`+
+    `<p class="mut">${esc(etKey(e))} · ${e.time==='mix'?t('tMix'):e.time} · ${esc(e.tempoMark)}</p><div class="etch">${etTech(e).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>`+
+    `<div class="sgf"><span class="mut">${bs?t('plBest').replace('{n}',bs):''}</span><span class="etbt"><a class="btn alt" href="${e.midi}" download>⬇ MIDI</a><button class="btn" data-et="${e.id}"><svg class="ic"><use href="#i-play"/></svg><span>${t('etGo')}</span></button></span></div></div>`}).join('')}).join('')}
+$('#etLv').onclick=e=>{const b=e.target.closest('button');if(!b)return;ETF=+b.dataset.v;etUI()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-et]');if(b)openEtude(b.dataset.et,0)});
+const ETSPD=[1,.75,.5];
+function etLoadSC(){const e=ETD&&ETD.find(x=>x.id===PL.et);if(!e)return;if(P&&P.on)stopDrill();stopDemo();SC=etSC(e,Math.round(e.tempo*ETSPD[PL.slow||0]));LR=null;syncD();show();$('#rep').hidden=true;live(t('ready'))}
+function openEtude(id,auto){etLoad().then(()=>{const e=ETD&&ETD.find(x=>x.id===id);if(!e)return;if(LS&&LS.tool)lbHide();
+ PL={et:id,slow:PL&&PL.et===id?PL.slow:(S.role==='senior'||S.role==='beginner')&&e.tempo>90?1:0,lesson:0};const o=O();if(o.gClick==null)o.gClick=1;save();
+ etLoadSC();view('play');if(auto)setTimeout(()=>{if($('#v-play').classList.contains('on')&&!(P&&P.on))startDrill()},450)})}
+function etPlUI(){const e=ETD&&ETD.find(x=>x.id===PL.et);if(!e)return;
+ $('#plTitle').innerHTML=`<svg class="mstlogo" width="28" height="28" aria-hidden="true" style="margin:-.2rem .35rem 0 0"><use href="#i-mst"/></svg>${esc(etTitle(e))}`;
+ $('#plIntro').hidden=false;$('#plIntro').textContent=`${etKey(e)} · ${e.time==='mix'?t('tMix'):e.time} · ${e.tempoMark}　${t('etFocus')}：${etTech(e).join('、')}`;
+ $('#plBackT').textContent=t('nEtude');$('#plOpt').hidden=false;
+ $$('#plSpd button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===(PL.slow||0)));$('#plGuide').checked=!!O().gClick;$$('#plNt button').forEach(b=>b.classList.toggle('sel',b.dataset.v===O().nt));
+ const bs=etBestOf(e.id);$('#plBest').textContent=bs?t('plBest').replace('{n}',bs):'';$('#plBest').hidden=!bs;
+ $('#plEt').innerHTML=`<span class="mstmark"><svg class="mstlogo" width="34" height="34" aria-hidden="true"><use href="#i-mst"/></svg><span><b>${t('mstName')}</b><small>MEISTER ERHU TEACHER</small></span></span><a class="btn alt" href="${e.midi}" download>⬇ ${t('etMidi')}</a>`}
+/* 美斯特二胡老師：聽出缺點 */
+function etAnalyze(R){const N=SC.notes,spb=60/SC.tempo,A=[];N.forEach((n,i)=>{if(!n.r&&!n.tie)A.push(i)});
+ const got=A.filter(i=>R[i]),I=[],mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,orn=i=>/[tw]/.test(N[i].a||''),
+  barsOf=ids=>{const c={};ids.forEach(i=>{const b=N[i].bar+1;c[b]=(c[b]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>+x[0]).sort((a,b)=>a-b)};
+ const miss=A.filter(i=>!R[i]);
+ if(A.length&&miss.length/A.length>.15){const fast=miss.filter(i=>N[i].d<=.25).length/miss.length;I.push({k:fast>.6?'missFast':'miss',sev:2+4*miss.length/A.length,b:barsOf(miss),n:miss.length})}
+ const pn=got.filter(i=>!orn(i)&&(R[i].len==null||R[i].len>.1));
+ if(pn.length>=6){const bias=mean(pn.map(i=>R[i].c)),ea=ids=>mean(ids.map(i=>Math.abs(R[i].c)));
+  if(Math.abs(bias)>12)I.push({k:bias>0?'pSharp':'pFlat',sev:1+Math.abs(bias)/12,c:Math.round(Math.abs(bias)),b:[]});
+  const byPc={};pn.forEach(i=>{const pc=((N[i].m%12)+12)%12;(byPc[pc]=byPc[pc]||[]).push(i)});let w=null;
+  Object.entries(byPc).forEach(([pc,ids])=>{if(ids.length<3)return;const mc=mean(ids.map(i=>R[i].c))-bias;if(Math.abs(mc)>18&&(!w||Math.abs(mc)>Math.abs(w.mc)))w={pc:+pc,mc,ids}});
+  if(w){const r=((N[w.ids[0]].m-SC.jref)%12+12)%12;I.push({k:w.mc>0?'pDegHi':'pDegLo',sev:1.5+Math.abs(w.mc)/15,c:Math.round(Math.abs(w.mc)),nm:NN[w.pc],dg:['1','♯1','2','♯2','3','4','♯4','5','♯5','6','♭7','7'][r],b:barsOf(w.ids.filter(i=>Math.abs(R[i].c)>20))})}
+  const hi=pn.filter(i=>N[i].m>=78),lo=pn.filter(i=>N[i].m<78);
+  if(hi.length>=4&&lo.length>=4&&ea(hi)>22&&ea(hi)>ea(lo)+10)I.push({k:'pHigh',sev:1.5+(ea(hi)-ea(lo))/10,c:Math.round(ea(hi)),b:barsOf(hi.filter(i=>Math.abs(R[i].c)>25))});
+  const sh=pn.filter(i=>{const q=prevA(i);return q>=0&&Math.abs(N[i].m-N[q].m)>=5});
+  if(sh.length>=3&&ea(sh)>28)I.push({k:'pShift',sev:1.5+ea(sh)/20,c:Math.round(ea(sh)),b:barsOf(sh.filter(i=>Math.abs(R[i].c)>28))})}
+ if(got.length>=6){const dts=got.map(i=>R[i].dt),md=mean(dts),lim=Math.min(90,spb*1000*.2);
+  if(md>lim)I.push({k:'rLate',sev:1+md/lim,ms:Math.round(md),b:[]});else if(md<-lim)I.push({k:'rEarly',sev:1-md/lim,ms:Math.round(-md),b:[]});
+  const q=Math.max(3,Math.floor(got.length/4)),dd=mean(dts.slice(-q))-mean(dts.slice(0,q));
+  if(Math.abs(dd)>Math.max(120,spb*1000*.3))I.push({k:dd>0?'rDrag':'rRush',sev:1.5+Math.abs(dd)/200,ms:Math.round(Math.abs(dd)),b:[]});
+  const fs=got.filter(i=>N[i].d<=.25&&!orn(i)),gi=new Map(got.map((i,q)=>[i,q])),dev=i=>{const q=gi.get(i),w=dts.slice(Math.max(0,q-4),q+5);return Math.abs(R[i].dt-med(w))};
+  if(fs.length>=8){const e=mean(fs.map(dev));if(e>Math.max(45,spb*1000*.12))I.push({k:'rFast',sev:1.2+e/60,ms:Math.round(e),b:barsOf(fs.filter(i=>dev(i)>e))})}
+  const dot=got.filter(i=>Math.abs(N[i].d-.75)<.01),bad=[];dot.forEach(i=>{const j=A[A.indexOf(i)+1];if(j==null||!R[j])return;const iv=R[j].rel-R[i].rel;if(Math.abs(iv-.5)<Math.abs(iv-.75))bad.push(i)});
+  if(dot.length>=3&&bad.length/dot.length>.4)I.push({k:'rDot',sev:1.5,b:barsOf(bad)})}
+ const dn=got.filter(i=>R[i].db>-90&&N[i].v!=null);
+ if(dn.length>=8){const c=pr(dn.map(i=>N[i].v),dn.map(i=>R[i].db)),srt=[...dn].sort((a,b)=>N[a].v-N[b].v),k=Math.max(2,Math.floor(dn.length/4)),
+   lo=mean(srt.slice(0,k).map(i=>R[i].db)),hi=mean(srt.slice(-k).map(i=>R[i].db)),dv=(N[srt[srt.length-1]].v-N[srt[0]].v)*127;
+  if(dv>25&&hi-lo<3)I.push({k:'dFlat',sev:2+(3-(hi-lo))/2,db:Math.max(0,Math.round((hi-lo)*10)/10),b:[]});else if(c!=null&&c<.2)I.push({k:'dWrong',sev:1.8,b:[]});
+  const hb=[];let ht=0;(SC.hp||[]).forEach(([a,b,cc])=>{const ids=dn.filter(i=>i>=a&&i<=b);if(ids.length<4)return;ht++;const sl=pr(ids.map((_,q)=>q),ids.map(i=>R[i].db));if(sl==null||(cc==='<'?sl<.15:sl>-.15))hb.push(N[a].bar+1)});
+  if(ht>=2&&hb.length/ht>.5)I.push({k:'dHair',sev:1.6,b:hb.slice(0,3)});
+  const ac=dn.filter(i=>(N[i].a||'').includes('>'));if(ac.length>=3){const w=[];ac.forEach(i=>{const nb=dn.filter(j=>j!==i&&Math.abs(j-i)<=2);if(nb.length&&R[i].db-mean(nb.map(j=>R[j].db))<1.5)w.push(i)});if(w.length/ac.length>.5)I.push({k:'dAcc',sev:1.3,b:barsOf(w)})}}
+ const stc=got.filter(i=>(N[i].a||'').includes('.')&&R[i].len);if(stc.length>=4){const lg=stc.filter(i=>R[i].len/(N[i].d*spb)>.75);if(lg.length/stc.length>.5)I.push({k:'aStac',sev:1.3,b:barsOf(lg)})}
+ const pairs=[];let inS=false;A.forEach((i,q)=>{const a=N[i].a||'';if(a.includes('('))inS=true;const j=A[q+1];if(inS&&!a.includes(')')&&j!=null&&R[i]&&R[j]&&R[i].len)pairs.push([i,(R[j].rel-R[i].rel)*spb-R[i].len]);if(a.includes(')'))inS=false});
+ if(pairs.length>=5){const br=pairs.filter(p=>p[1]>.14).map(p=>p[0]);if(br.length/pairs.length>.35)I.push({k:'aSlur',sev:1.4,b:barsOf(br)})}
+ const lgn=got.filter(i=>!orn(i)&&(N[i].len||N[i].d)*spb>=.9&&R[i].dr!=null);if(lgn.length>=2){const w=lgn.filter(i=>Math.abs(R[i].dr)>25||R[i].sd>40);if(w.length/lgn.length>.4)I.push({k:'tLong',sev:1.3,b:barsOf(w)})}
+ if(A.length>=24){const h=Math.floor(A.length/2),ok=ids=>ids.filter(i=>{const j=judge(R,i);return j&&j.p&&j.r}).length/ids.length,a1=ok(A.slice(0,h)),a2=ok(A.slice(h));if(a1-a2>.2)I.push({k:'end',sev:1.2+(a1-a2)*3,b:[]})}
+ return I.sort((a,b)=>b.sev-a.sev)}
+function etTeach(R,rs,c){const role=S.role||'free',I=etAnalyze(R),dyn=c==null?null:Math.max(0,Math.min(100,Math.round((c+.1)/.6*100))),
+  score=Math.round(rs.pitch*.45+rs.rhythm*.35+(dyn==null?(rs.pitch+rs.rhythm)/2:dyn)*.2),max={beginner:2,senior:1,free:1,student:6}[role]||2,L=I.slice(0,max),
+  det=role==='student'||S.detail==='detail',fill=(x,o)=>x.replace(/\{(c|ms|db|nm|dg|n)\}/g,(_,k)=>o[k]),
+  bars=o=>o.b&&o.b.length?t('tcBars').replace('{b}',o.b.join(S.lang==='en'?', ':'、')):'',
+  diag=o=>fill(t((det?'tcd_':'tc_')+o.k),o)+bars(o),fix=o=>fill(t((det?'tfd_':'tf_')+o.k),o),
+  R0={s:score,p:rs.pitch,r:rs.rhythm,d:dyn==null?'—':dyn+'%'},hd=x=>x.replace('{s}',R0.s).replace('{p}',R0.p).replace('{r}',R0.r).replace('{d}',R0.d).replace('{n}',L.length);
+ S.etBest=S.etBest||{};const old=S.etBest[SC.et]||0;let xp=0;if(score>old){S.etBest[SC.et]=score;if(old<60&&score>=60)xp+=30;if(old<90&&score>=90)xp+=20;save()}
+ const rk={beginner:'B',student:'S',senior:'E',free:'F'}[role]||'F',nx=ETD&&ETD.find(e=>e.no===(ETD.find(x=>x.id===SC.et)||{}).no+1);
+ let h=`<div class="mstT${role==='senior'?' big':''}"><div class="mstTh"><svg class="mstlogo" width="30" height="30" aria-hidden="true"><use href="#i-mst"/></svg><b>${t('mstName')}</b><span class="mut">· ${t('tcRole_'+role)}</span></div>`;
+ h+=`<p><span class="mstSc">${score}</span> <span class="mut">/ 100</span></p>`;
+ if(!L.length){h+=`<p>${hd(t('tcGood'+rk))}</p>`}
+ else{h+=`<p>${hd(t('tcHi'+rk))}</p>`;
+  if(role==='free'){h+=`<p>• ${diag(L[0])}<span class="fx">→ ${fix(L[0])}</span></p>`}
+  else{h+=`<${role==='student'?'ol':'ul'}>`+L.map(o=>`<li>${diag(o)}<span class="fx">→ ${fix(o)}</span></li>`).join('')+`</${role==='student'?'ol':'ul'}>`}}
+ const end=t('tcEnd'+rk);if(end&&end!=='tcEnd'+rk)h+=`<p class="mut">${end}</p>`;
+ if(role==='student'&&S.exam)h+=`<p class="mut">${t('tcExam')}</p>`;
+ if(score>=85&&nx)h+=`<p><button class="btn alt" data-et="${nx.id}" style="width:auto;padding:.45rem .9rem">${t('tcNext').replace('{t}',esc(etTitle(nx)))}</button></p>`;
+ $('#rep').insertAdjacentHTML('beforeend',h+'</div>');
+ if(S.voice||S.autoSpeak)speak([hd(t(L.length?'tcHi'+rk:'tcGood'+rk)),...L.slice(0,role==='student'?2:1).map(o=>fill(t('tc_'+o.k),o)+'。'+fill(t('tf_'+o.k),o))].join(' '));
+ plUI();if(xp)setTimeout(()=>gainXP(xp),400);return I}
+
 /* ---- 我的 ---- */
 function meUI(){crInit();const p=S.prof||{};$('#meAv').style.backgroundImage=p.av?`url(${p.av})`:'';$('#meAv').textContent=p.av?'':(p.name||'♪').slice(0,1).toUpperCase();
  $('#meName').textContent=p.name||t('meNoName');$('#meRole').textContent=S.role?t('r_'+S.role):'';
