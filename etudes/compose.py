@@ -315,7 +315,7 @@ class Composer:
                     sh = seq_dir * j
                     pits = [None if x is None else self.clamp(x + sh) for x in seq_src[1]]
                 else:
-                    use_fig = p.get('fig', 0) and all(abs(d) == F(1, 4) for d in durs) and rng.random() < p['fig'] * 1.4
+                    use_fig = p.get('fig', 0) and len(durs) % 4 == 0 and all(abs(d) == F(1, 4) for d in durs) and rng.random() < p['fig'] * 1.4
                     peak_pos = .6 if lab.startswith('B') else .5
                     a0 = cur
 
@@ -548,7 +548,7 @@ class Composer:
             tech.add('dyn')
         if shortest <= F(1, 4) and nps >= 5:
             tech.add('fast')
-        if p['tempo'] <= 60:
+        if p['tempo'] <= 60 and not (isinstance(p['time'], str) and p['time'].endswith('/8')):
             tech.add('slow')
         if any(n.get('r') for n in N):
             tech.add('rest')
@@ -589,12 +589,12 @@ def meta(tp, txt):
     return b'\xff' + bytes([tp]) + vlq(len(b)) + b
 
 
-def write_midi(path, c, title, num):
+def write_midi(path, c, title, num, label=None):
     TPQ = 480
     N, p = c.notes, c.p
     T = lambda q: int(round(q * TPQ))
     t0 = [(0, 0, meta(3, title)), (0, 0, meta(2, '© ' + BRAND)),
-          (0, 0, meta(1, f'{BRAND} 練習曲 第{num}首 / Meister Erhu Etude {num}'))]
+          (0, 0, meta(1, label or f'{BRAND} 練習曲 第{num}首 / Meister Erhu Etude {num}'))]
     ks = ksig(p['key'], p['mode'])
     t0.append((0, 1, b'\xff\x59\x02' + struct.pack('b', ks) + bytes([1 if p['mode'] == 'min' else 0])))
     bar_t, q = [], F(0)
@@ -673,6 +673,40 @@ def fnum(x):
     return round(float(x), 6) if F(x).denominator not in (3, 6, 12) else [F(x).numerator, F(x).denominator]
 
 
+FOCUS_ORDER = ['fast', 'slow', 'slur', 'det', 'stac', 'acc', 'tr', 'mo', 'gr', 'trip', 'sext',
+               'syn', 'chrom', 'shift', 'mix', 'dyn', 'tie', 'rest']
+
+
+def entry(c, num, lv, title, eid, midi_rel):
+    """把一首作品轉成 App 用的資料。"""
+    p = c.p
+    tech = c.meta['tech']
+    notes = []
+    for n in c.notes:
+        if n.get('r'):
+            notes.append([0, fnum(n['d']), 0, 'r'])
+            continue
+        a = ''.join(sorted(n['a'] - {'end'}, key=lambda s: '(.>tmo3)'.find(s[0])))
+        a = a.replace('tr', 't').replace('mo', 'w')
+        if n.get('tie'):
+            a += '~'
+        row = [n['m'], fnum(n['d']), n['v'], a]
+        if 'g' in n:
+            row.append(n['g'])
+        notes.append(row)
+    return {
+        'id': eid, 'no': num, 'lv': lv, 'src': p['src'], 'title': title,
+        'key': p['key'], 'mode': p['mode'], 'ks': ksig(p['key'], p['mode']), 'tonic': TONIC[p['key']] % 12,
+        'keyName': f"{p['key']} {MODE_ZH[p['mode']]}",
+        'time': p['time'] if isinstance(p['time'], str) else 'mix', 'meters': c.meters_,
+        'tempo': p['tempo'], 'tempoMark': p.get('tempo_mark', f"♩={p['tempo']}"), 'rit': p.get('rit', 0),
+        'tech': tech, 'focus': '、'.join(TECH_ZH[x] for x in FOCUS_ORDER if x in tech),
+        'score': c.meta['score'], 'nps': c.meta['nps'], 'hi': c.meta['hi'],
+        'midi': midi_rel, 'marks': [[i, d] for i, d in c.marks],
+        'hp': [[a, b, s] for a, b, s in c.hps], 'notes': notes,
+    }
+
+
 def main():
     src = json.load(open(os.path.join(HERE, 'source_profiles.json'), encoding='utf-8'))
     comps = []
@@ -682,44 +716,18 @@ def main():
         comps.append(c)
     # 依難度排序（同分維持原教材順序）
     comps.sort(key=lambda c: (round(c.meta['score'] * 2) / 2, c.p['src']))
-    scores = sorted(c.meta['score'] for c in comps)
     out = []
     for k, c in enumerate(comps):
         num = k + 1
         lv = min(6, 1 + int(k * 6 / len(comps)))
         p = c.p
-        ks = ksig(p['key'], p['mode'])
         title = f'美斯特練習曲 第{num}首'
-        tech = c.meta['tech']
-        focus = '、'.join(TECH_ZH[x] for x in ['fast', 'slow', 'slur', 'det', 'stac', 'acc', 'tr', 'mo', 'gr', 'trip', 'sext',
-                                                  'syn', 'chrom', 'shift', 'mix', 'dyn', 'tie', 'rest'] if x in tech)
         mid = f'mst_{num:03d}.mid'
         write_midi(os.path.join(HERE, 'midi', mid), c, title, num)
-        notes = []
-        for n in c.notes:
-            if n.get('r'):
-                notes.append([0, fnum(n['d']), 0, 'r'])
-                continue
-            a = ''.join(sorted(n['a'] - {'end'}, key=lambda s: '(.>tmo3)'.find(s[0])))
-            a = a.replace('tr', 't').replace('mo', 'w')
-            if n.get('tie'):
-                a += '~'
-            row = [n['m'], fnum(n['d']), n['v'], a]
-            if 'g' in n:
-                row.append(n['g'])
-            notes.append(row)
-        out.append({
-            'id': f"m{p['src']:03d}", 'no': num, 'lv': lv, 'src': p['src'], 'title': title,
-            'key': p['key'], 'mode': p['mode'], 'ks': ks, 'tonic': TONIC[p['key']] % 12,
-            'keyName': f"{p['key']} {MODE_ZH[p['mode']]}",
-            'time': p['time'] if isinstance(p['time'], str) else 'mix', 'meters': c.meters_,
-            'tempo': p['tempo'], 'tempoMark': p.get('tempo_mark', f"♩={p['tempo']}"), 'rit': p.get('rit', 0),
-            'tech': tech, 'focus': focus, 'score': c.meta['score'], 'nps': c.meta['nps'], 'hi': c.meta['hi'],
-            'midi': 'etudes/midi/' + mid, 'marks': [[i, d] for i, d in c.marks],
-            'hp': [[a, b, s] for a, b, s in c.hps], 'notes': notes,
-        })
+        e = entry(c, num, lv, title, f"m{p['src']:03d}", 'etudes/midi/' + mid)
+        out.append(e)
         print(f"#{num:3d} lv{lv} src{p['src']:3d} {p['key']}{p['mode']:3s} {str(p['time'])[:8]:8s} ♩{p['tempo']:3d} "
-              f"bars{len(c.meters_):3d} notes{len(notes):4d} nps{c.meta['nps']:5.2f} hi{c.meta['hi']} score{c.meta['score']:6.2f} {focus}")
+              f"bars{len(c.meters_):3d} notes{len(e['notes']):4d} nps{c.meta['nps']:5.2f} hi{c.meta['hi']} score{c.meta['score']:6.2f} {e['focus']}")
     json.dump({'brand': BRAND, 'version': 1, 'count': len(out), 'etudes': out},
               open(os.path.join(HERE, 'etudes.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 

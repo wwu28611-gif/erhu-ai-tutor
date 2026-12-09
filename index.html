@@ -137,6 +137,7 @@ nav{grid-template-columns:repeat(7,1fr)}
 .jc[data-a]::before{content:attr(data-a);position:absolute;top:-.8rem;left:50%;transform:translateX(-50%);font-size:.6rem;font-weight:700;color:var(--mut);white-space:nowrap}
 .mstmark{display:inline-flex;align-items:center;gap:.55rem}.mstmark b{display:block;font-size:1.05rem;letter-spacing:.04em}.mstmark small{display:block;font-size:.56rem;letter-spacing:.18em;color:var(--mut2);font-weight:600}
 .mstlogo{flex:none;display:inline-block;vertical-align:middle}.mstHero{margin:.2rem 0 .4rem}
+.dtab{margin:.2rem 0 1rem}.dtab button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem}.dtab .ic{width:1.1rem;height:1.1rem}
 .etlv{flex-wrap:wrap;margin-bottom:.3rem}.etlv button{flex:1 0 auto}.etch{display:flex;flex-wrap:wrap;gap:.3rem;margin:-.2rem 0 .6rem}.etbt{display:flex;gap:.4rem}.etbt .btn{padding:.45rem .8rem;font-size:.8125rem;text-decoration:none}
 .plet{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.2rem 0 .7rem;flex-wrap:wrap}.plet .btn{width:auto;padding:.45rem .9rem;font-size:.8125rem;text-decoration:none}
 .mstT{margin-top:1.1rem;border-top:1px solid var(--ln);padding-top:1rem}.mstTh{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}.mstTh b{font-size:.95rem}
@@ -751,6 +752,14 @@ body.camlive .lbar{top:auto;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px)
 </div></section>
 <section id="v-drill"><div class="narrow wide">
  <div class="pt"><h1 data-i="tDrill"></h1><p data-i="subDrill"></p><button class="hq" data-help="drill" aria-label="Help">?</button></div>
+ <div class="seg dtab" id="dTab"><button data-v="ai" class="sel"><svg class="ic"><use href="#i-ai"/></svg><span data-i="dTabAI"></span></button><button data-v="mst"><svg class="ic"><use href="#i-mst"/></svg><span data-i="dTabMst"></span></button></div>
+ <div id="dMst" hidden>
+  <div class="mstHero"><span class="mstmark"><svg class="mstlogo" width="46" height="46" aria-hidden="true"><use href="#i-mst"/></svg><span><b data-i="svHead"></b><small>MEISTER ERHU TEACHER · SIGHT-READING 100</small></span></span></div>
+  <p class="mut" data-i="svSub"></p>
+  <div class="seg etlv" id="svLv"></div>
+  <div id="svCards"></div>
+ </div>
+ <div id="dAI">
  <div class="card"><p class="lbl" id="dSong" hidden></p><div id="score" class="sc"></div><p class="mut" id="clefNote" style="font-size:.8125rem;margin:.5rem 0 0" hidden></p></div>
  <div class="gap" style="height:1rem"></div>
  <div class="row2 r2e"><button class="btn alt" id="dGen"><svg class="ic"><use href="#i-ai"/></svg><span data-i="gen"></span></button><button class="btn alt" id="dDemo"></button></div>
@@ -783,6 +792,7 @@ body.camlive .lbar{top:auto;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px)
   <img id="refImg" class="ref" alt="" hidden>
   <textarea id="txtIn" rows="3" placeholder="1 2 3 5- | 6 5. 3_ 2 1"></textarea>
   <button class="btn" id="useTxt" data-i="useTxt"></button></div>
+ </div>
 </div></section>
 <section id="v-task"><div class="narrow">
  <div class="pt"><h1 data-i="tTask"></h1><p data-i="subTask"></p><button class="hq" data-help="task" aria-label="Help">?</button></div>
@@ -859,6 +869,12 @@ etL4|中級|Intermediate|中級
 etL5|中高級|Upper intermediate|中上級
 etL6|高級|Advanced|上級
 etGo|練習|Practice|練習
+dTabAI|AI 出題|AI score|AI出題
+dTabMst|美斯特 100 首|Meister 100|マイスター100曲
+svHead|美斯特老師 100 首視譜練習曲|Meister Teacher's 100 Sight-reading Pieces|マイスター先生の初見練習100曲
+svSub|由淺入深分 6 級：從一把位的四分音符，到變換拍子與高把位。每首 8～16 小節，先看譜默數一遍再開始；也可以先聽示範或下載 MIDI。|Six graded levels, from first-position quarter notes to changing meters and high positions. Each piece is 8–16 bars: read it through silently before you start, or listen to the demo or download the MIDI.|入門から上級まで6段階。1ポジションの四分音符から変拍子・ハイポジションまで。各曲8〜16小節。弾く前に一度目で追い、模範演奏やMIDIも使えます。
+svTitle|美斯特視譜練習 第 {n} 首|Meister Sight-reading No. {n}|マイスター初見練習 第{n}曲
+svBars|{n} 小節|{n} bars|{n}小節
 etTitle|美斯特練習曲 第 {n} 首|Meister Étude No. {n}|マイスター練習曲 第{n}番
 etDiff|難易度|Difficulty|難易度
 etFocus|練習重點|Focus|練習ポイント
@@ -1051,8 +1067,8 @@ dBeat|速度、拍號與重拍|Tempo, meter and accent|テンポ・拍子・ア�
 gA|輔助|Assist|サポート
 gD|顯示|Display|表示
 nDrill|視譜|Drill|視唱
-tDrill|視譜視唱|Sight-reading|視唱練習
-subDrill|AI 出題，聽你演奏並即時評分|AI writes a score, listens and grades you live|AIが出題し、演奏を聴いて採点します
+tDrill|AI 出題視譜練習|AI Sight-reading Practice|AI出題・初見練習
+subDrill|AI 隨機出題，或挑選美斯特老師的 100 首視譜練習曲；聽你演奏並即時評分|The AI writes a score, or pick one of Meister Teacher's 100 sight-reading pieces; it listens and grades you live|AIの出題か、マイスター先生の初見練習100曲から選んで演奏。聴いてその場で採点します
 dSet|出題設定|Setup|出題設定
 dNote|記譜法|Notation|記譜法
 dStaff|五線譜|Staff|五線譜
@@ -1111,21 +1127,21 @@ to2|AI 手型分析§用相機看你的手形，與你的標準手形比對，�
 to3|AI 運弓分析§偵測弓是否水平、弓速是否平均，也會提醒你肩膀是否放鬆。|AI bowing analysis§It checks that the bow stays level and the speed is even, and reminds you to relax your shoulders.|AI運弓分析§弓が水平か、弓の速さが一定かを検出し、肩の力が抜けているかも知らせます。
 to4|樂譜辨識§目前可由 AI 出五線譜或簡譜，也能輸入簡譜練習；拍照與 PDF 自動識譜即將推出。|Score recognition§The AI can write staff or jianpu scores and you can type jianpu to practice. Photo and PDF recognition is coming.|楽譜認識§AIが五線譜や数字譜を出題し、数字譜を入力して練習することもできます。写真・PDFからの自動認識は近日公開。
 to5|社群§和其他學習者分享練習成果，交流心得。|Community§Share your practice and swap tips with other learners.|コミュニティ§ほかの学習者と練習の成果を共有し、意見交換しましょう。
-to6|練習紀錄§每次視譜視唱的成績會自動保存，隨時選一份重練。|Practice history§Every sight-reading result is saved automatically, so you can replay any score.|練習記録§初見演奏の結果は自動で保存され、いつでも選んで弾き直せます。
+to6|練習紀錄§每次視譜練習的成績會自動保存，隨時選一份重練。|Practice history§Every sight-reading result is saved automatically, so you can replay any score.|練習記録§初見演奏の結果は自動で保存され、いつでも選んで弾き直せます。
 to7|節拍器§穩定的節拍，30 到 500 BPM，可直接輸入速度，1 至 6 拍，兩種音色。|Metronome§A steady beat from 30 to 500 BPM. Type the tempo directly, 1 to 6 beats, two sounds.|メトロノーム§30〜500 BPMの安定した拍。テンポを直接入力でき、1〜6拍、2種類の音色。
 to8|調音器§內弦 D、外弦 A 一眼看出偏高或偏低，支援 A=440 或 442。|Tuner§See at a glance whether the inner D and outer A strings are sharp or flat. Supports A=440 or 442.|チューナー§内弦D・外弦Aが高いか低いかひと目でわかります。A=440と442に対応。
 h_tune|協助你把內弦 D、外弦 A 調準，並檢查每個音的準確度。§選擇內弦、外弦或自由偵測，按「開始」並允許麥克風，拉一個長音，觀察指針。§請在安靜的地方，手機靠近琴筒約 30 公分。§即時音名、簡譜數字、頻率、偏高或偏低的音分，以及音準曲線。§拉空弦 D 時指針偏右 +12¢，代表偏高，把弦軸稍微放鬆。|Helps you tune the inner D and outer A strings and check every note.§Pick inner, outer or free detect, press Start, allow the microphone, play a long note and watch the needle.§Use a quiet room and keep the phone about 30 cm from the soundbox.§Live note name, jianpu number, frequency, cents sharp or flat, and a pitch curve.§Playing open D with the needle at +12¢ means sharp, so loosen the peg slightly.|内弦D・外弦Aを合わせ、各音の正確さを確認します。§内弦・外弦・自由検出を選び、「開始」を押してマイクを許可し、長い音を弾いて針を見ます。§静かな場所で、スマホを琴筒から約30cmに置いてください。§音名、数字譜、周波数、何セント高い・低いか、音程のグラフをリアルタイムで表示。§開放弦Dで針が右に+12¢なら高いので、糸巻きを少し緩めます。
 h_beat|讓你跟著穩定的節拍練習。§點中間的數字可直接輸入速度（30–500），也可用滑桿或 ± 按鈕。選拍數（1 拍為每一下都一樣）與音色，按「開始」。電腦可直接用鍵盤打數字、Enter 確認、空白鍵開始或停止、方向鍵微調。§第一拍是重拍。戴耳機時節拍更清楚。§節拍器本身不做分析；視譜視唱會用同樣的節拍聲引導。§50 BPM、4 拍，每拍拉一個長弓。|Practice with a steady beat.§Tap the number to type a tempo (30–500), or use the slider and ± buttons. Pick beats per bar (1 means no accent) and a sound, then press Start. On a computer, type digits, Enter to confirm, Space to start or stop, arrow keys to adjust.§The first beat is accented. Headphones help.§The metronome itself does no analysis; sight-reading uses the same click.§50 BPM in 4, one long bow per beat.|安定した拍に合わせて練習します。§中央の数字をタップしてテンポ（30〜500）を入力、またはスライダーや±ボタンで調整。拍子（1は毎拍同じ）と音色を選び「開始」。パソコンでは数字キー入力、Enterで確定、スペースで開始・停止、矢印キーで微調整。§1拍目が強拍です。イヤホンを使うと聞き取りやすくなります。§メトロノーム自体は分析しません。初見演奏でも同じクリック音でガイドします。§50 BPM・4拍子で、1拍ごとに長弓を1回。
-h_drill|由 AI 隨機出譜，聽你演奏並評分，培養視奏能力。§先選五線譜或簡譜、調式、拍號與節奏，按「開始演奏」，聽完一小節預備拍後開始拉。§可開啟「拍子引導」持續打拍、「位置引導」在譜上標出現在該拉的音。請戴耳機避免拍子聲被收音。音符變綠是正確，橘是一項不準，紅是漏掉。§目前演奏到第幾小節、提早或落後幾毫秒、音準、節奏、強弱對比，並給練習建議。§4/4、D 大調、四分與八分音符，速度 60，練到音準與節奏都超過 80%。|The AI writes a random score, listens and grades you to build sight-reading skill.§Choose staff or jianpu, mode, meter and rhythms, press Start, hear one bar of count-in, then play.§Use headphones so the count-in is not picked up. Green is correct, amber means one aspect is off, red is missed.§Current bar, how many ms early or late, pitch, rhythm, dynamic contrast and practice suggestions.§4/4 in D major with quarters and eighths at 60 BPM, until pitch and rhythm both pass 80%.|AIがランダムに譜面を作り、演奏を聴いて採点し、初見力を育てます。§五線譜か数字譜、調、拍子、リズムを選び「演奏する」を押し、1小節のカウントのあとに弾きます。§「拍ガイド」で拍を鳴らし続け、「位置ガイド」で今弾く音を表示できます。カウント音を拾わないようイヤホン推奨。緑は正解、オレンジは1項目ずれ、赤は抜け。§今何小節目か、何ミリ秒早い・遅いか、音程、リズム、強弱の対比、練習アドバイス。§4/4・D長調・四分と八分音符・テンポ60で、音程とリズムがどちらも80%を超えるまで。
+h_drill|由 AI 隨機出譜，或從「美斯特 100 首」挑一首由淺入深的視譜練習曲，聽你演奏並評分，培養視奏能力。§先選五線譜或簡譜、調式、拍號與節奏，按「開始演奏」，聽完一小節預備拍後開始拉。§可開啟「拍子引導」持續打拍、「位置引導」在譜上標出現在該拉的音。請戴耳機避免拍子聲被收音。音符變綠是正確，橘是一項不準，紅是漏掉。§目前演奏到第幾小節、提早或落後幾毫秒、音準、節奏、強弱對比，並給練習建議。§4/4、D 大調、四分與八分音符，速度 60，練到音準與節奏都超過 80%。|The AI writes a random score, or pick one of the graded Meister 100 pieces; it listens and grades you to build sight-reading skill.§Choose staff or jianpu, mode, meter and rhythms, press Start, hear one bar of count-in, then play.§Use headphones so the count-in is not picked up. Green is correct, amber means one aspect is off, red is missed.§Current bar, how many ms early or late, pitch, rhythm, dynamic contrast and practice suggestions.§4/4 in D major with quarters and eighths at 60 BPM, until pitch and rhythm both pass 80%.|AIがランダムに譜面を作り、演奏を聴いて採点し、初見力を育てます。§五線譜か数字譜、調、拍子、リズムを選び「演奏する」を押し、1小節のカウントのあとに弾きます。§「拍ガイド」で拍を鳴らし続け、「位置ガイド」で今弾く音を表示できます。カウント音を拾わないようイヤホン推奨。緑は正解、オレンジは1項目ずれ、赤は抜け。§今何小節目か、何ミリ秒早い・遅いか、音程、リズム、強弱の対比、練習アドバイス。§4/4・D長調・四分と八分音符・テンポ60で、音程とリズムがどちらも80%を超えるまで。
 h_set|管理身分、外觀、AI 與隱私。§在各群組中調整，變更會立即套用，並自動儲存在這台裝置。§目前資料只存在本機。清除瀏覽器資料或刪除帳號會一併刪除。§AI 回答的詳細程度、語音與練習建議都可以在這裡設定。§切換成「樂齡學習者」，字體與按鈕會立即放大。|Manage your role, appearance, AI and privacy.§Change any group and it applies instantly, saved on this device.§Data lives on this device only. Clearing browser data or deleting the account removes it.§Answer detail, voice and practice suggestions are all set here.§Switch to Senior learner and text and buttons grow immediately.|役割、外観、AI、プライバシーを管理します。§各グループで変更するとすぐに反映され、この端末に自動保存されます。§データはこの端末にのみ保存されます。ブラウザのデータ消去やアカウント削除で一緒に消えます。§AIの回答の詳しさ、音声、練習アドバイスはここで設定できます。§「シニア学習者」に切り替えると、文字とボタンがすぐに大きくなります。
 g_tune|歡迎第一次使用 AI 音準分析，我將引導您完成第一次分析。§步驟 1：選擇要調的弦。內弦是 D，外弦是 A，也可以選自由偵測。§步驟 2：按下「開始」，並允許使用麥克風。§步驟 3：拉一個長音。指針偏左是偏低，偏右是偏高，到中間就準了。|Welcome to AI pitch analysis for the first time. I will guide you through your first analysis.§Step 1: Choose a string. Inner is D, outer is A, or use free detect.§Step 2: Press Start and allow the microphone.§Step 3: Play one long note. Needle left means flat, right means sharp, centered means in tune.|はじめてのAI音程分析へようこそ。最初の分析をご案内します。§ステップ1：合わせる弦を選びます。内弦はD、外弦はA、自由検出も選べます。§ステップ2：「開始」を押し、マイクの使用を許可します。§ステップ3：長い音を弾きます。針が左なら低く、右なら高く、中央なら正確です。
-g_drill|歡迎第一次使用 AI 視譜視唱，我將引導您完成第一次練習。§步驟 1：看看 AI 出的譜。可以按「重新出題」換一首，也能在下方改調式與節奏。§步驟 2：按「開始演奏」，先聽一小節預備拍，再依譜演奏。§步驟 3：演奏時 AI 會即時告訴你在第幾小節、準不準。結束後會看到成績與建議。|Welcome to AI sight-reading for the first time. I will guide you through your first practice.§Step 1: Look at the score. Press New score for another, or change mode and rhythm below.§Step 2: Press Start. You hear one bar of count-in, then play the score.§Step 3: While you play, the AI tells you the current bar and how accurate you are. Afterwards you get results and tips.|はじめてのAI初見演奏へようこそ。最初の練習をご案内します。§ステップ1：AIの譜面を見てみましょう。「新しい問題」で別の曲に替えたり、下で調やリズムを変えたりできます。§ステップ2：「演奏する」を押すと1小節のカウントが鳴るので、そのあと譜面どおりに弾きます。§ステップ3：演奏中、AIが今何小節目か、正確かを教えます。終わると結果とアドバイスが表示されます。
+g_drill|歡迎第一次使用 AI 出題視譜練習，我將引導您完成第一次練習。§步驟 1：看看 AI 出的譜。可以按「重新出題」換一首，也能在下方改調式與節奏。§步驟 2：按「開始演奏」，先聽一小節預備拍，再依譜演奏。§步驟 3：演奏時 AI 會即時告訴你在第幾小節、準不準。結束後會看到成績與建議。|Welcome to AI sight-reading for the first time. I will guide you through your first practice.§Step 1: Look at the score. Press New score for another, or change mode and rhythm below.§Step 2: Press Start. You hear one bar of count-in, then play the score.§Step 3: While you play, the AI tells you the current bar and how accurate you are. Afterwards you get results and tips.|はじめてのAI初見演奏へようこそ。最初の練習をご案内します。§ステップ1：AIの譜面を見てみましょう。「新しい問題」で別の曲に替えたり、下で調やリズムを変えたりできます。§ステップ2：「演奏する」を押すと1小節のカウントが鳴るので、そのあと譜面どおりに弾きます。§ステップ3：演奏中、AIが今何小節目か、正確かを教えます。終わると結果とアドバイスが表示されます。
 sToday|今日練習|Today’s practice|今日の練習
 sGoal|目標|Goal|目標
 sGoalSet|每日目標（分鐘）|Daily goal (min)|1日の目標（分）
 p1|調音：內弦 D、外弦 A|Tune the D and A strings|調弦：内弦D、外弦A
 p2|長弓與節拍器 5 分鐘|5 min of long bows with the metronome|メトロノームで長弓5分
-p3|視譜視唱 1 首|One sight-reading piece|初見演奏1曲
+p3|視譜練習 1 首|One sight-reading piece|初見演奏1曲
 p4|考級曲目：以完整曲速演奏一次|Exam piece: one full-tempo run-through|試験曲：原速で通して1回
 bRec|推薦基礎課程|Recommended basics|おすすめの基礎コース
 b1|1　認識音準：調好內外弦|1  Pitch basics: tune both strings|1　音程の基本：内弦と外弦を合わせる
@@ -1722,7 +1738,7 @@ tk_hard|練習曲困難片段一首|One difficult étude passage|練習曲の難
 tk_etude|練習曲全曲|Full étude|練習曲全曲
 tk_exam|自己的考試或目標曲子|Your exam or goal piece|試験曲・目標曲
 tk_b1|持琴姿勢與空弦|Posture and open strings|構えと開放弦
-tk_b2|視譜視唱一首|One sight-reading piece|視唱1曲
+tk_b2|視譜練習一首|One sight-reading piece|視唱1曲
 tk_b3|練習樂曲|Practice a piece|曲の練習
 tkTotal|已練 {d}，共 {p}|Practiced {d} of {p}|{p}中 {d}
 tkPro|專業術科建議每天至少練 6～8 小時。|Music majors: aim for at least 6–8 hours a day.|専攻生は1日6〜8時間以上が目安です。
@@ -1862,7 +1878,7 @@ let SIMBACK=null,VCUR=null;
 /* speech belongs to the screen that started it: stop it when the screen or lesson step changes */
 function ttsStop(){try{if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}}
 function simBackUI(){const b=$('#simBack');if(!b)return;const L=SIMBACK==='lesson';b.dataset.go=L?'lesson':'today';b.querySelector('span').textContent=t(L?'lsBackL':'nToday')}
-function view(v){if(v!==VCUR)ttsStop();VCUR=v;if(v==='sim')setTimeout(simBackUI,0);else SIMBACK=null;if(LS&&LS.tool&&v!==LS.toolView&&v!=='lesson')lbHide();if(TVIEWS.includes(v)){setMode('t');if(v!=='lesson')S.lastT=v;crUI()}else if(HVIEWS.includes(v)&&!(LS&&LS.tool)){setMode('h');S.lastH=v}if(v==='cam')preloadModels();if(v!=='cam'&&camOn)stopCam();if(GK&&GK!==v&&!$('#coach').hidden)$('#coach').hidden=true;if(v!=='drill'&&v!=='play'&&DM)stopDemo();if(v==='tune'&&!stream&&!walkOn)mic();if(v!=='tune'&&stream)mic();if(v!=='cam'&&camOn)stopCam();if(S.read)setTimeout(readSec,350);if(v==='tune'||v==='drill')setTimeout(()=>guide(v),500);if(v!=='drill'&&v!=='play'&&P&&P.on)stopDrill();if(v==='play'||v==='drill')placeDrill(v);if(v==='sim')SIM.open();else{SIM.close();if(simStream)simCamBg(false)}if(v==='play')plUI();$$('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const grp=v==='play'&&PL&&PL.et?'etude':(NAVG[v]||v);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===grp));$('#ptabs').hidden=grp!=='prac'||v==='home';$$('#ptabs button').forEach(b=>b.classList.toggle('sel',b.dataset.go===v));if(v==='me')meUI();if(v==='songs')songsUI();if(v==='etude')etUI();$('main').scrollTop=0}
+function view(v){if(v!==VCUR)ttsStop();VCUR=v;if(v==='sim')setTimeout(simBackUI,0);else SIMBACK=null;if(LS&&LS.tool&&v!==LS.toolView&&v!=='lesson')lbHide();if(TVIEWS.includes(v)){setMode('t');if(v!=='lesson')S.lastT=v;crUI()}else if(HVIEWS.includes(v)&&!(LS&&LS.tool)){setMode('h');S.lastH=v}if(v==='cam')preloadModels();if(v!=='cam'&&camOn)stopCam();if(GK&&GK!==v&&!$('#coach').hidden)$('#coach').hidden=true;if(v!=='drill'&&v!=='play'&&DM)stopDemo();if(v==='tune'&&!stream&&!walkOn)mic();if(v!=='tune'&&stream)mic();if(v!=='cam'&&camOn)stopCam();if(S.read)setTimeout(readSec,350);if(v==='tune'||v==='drill')setTimeout(()=>guide(v),500);if(v!=='drill'&&v!=='play'&&P&&P.on)stopDrill();if(v==='play'||v==='drill')placeDrill(v);if(v==='sim')SIM.open();else{SIM.close();if(simStream)simCamBg(false)}if(v==='play')plUI();$$('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const grp=v==='play'&&PL&&PL.et?(isSv(PL.et)?(NAVG.drill||'drill'):'etude'):(NAVG[v]||v);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===grp));$('#ptabs').hidden=grp!=='prac'||v==='home';$$('#ptabs button').forEach(b=>b.classList.toggle('sel',b.dataset.go===v));if(v==='me')meUI();if(v==='songs')songsUI();if(v==='drill')dTabUI();if(v==='etude')etUI();$('main').scrollTop=0}
 $$('nav button').forEach(b=>b.onclick=()=>view(b.dataset.v));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)view(b.dataset.go)});
 
@@ -2969,7 +2985,7 @@ function lsStartTool(){const st=curStep();if(!st)return;
  else if(st.t==='stroke'){view('cam');strokeStart(st.n);if(camOn)switchCam('environment');else{cFace='environment';startCam()}lbProg('0 / '+st.n)}
  else if(st.t==='grip'){view('cam');gripStart();startCam();lbProg('')}
  else if(st.t==='song'){PL={key:st.song,slow:0,lesson:1};songLoad(st.song,st.tempo);view('play');lbProg(t('lbPass').replace('{p}',st.pass))}
- else if(st.t==='drill'){const o=O();Object.assign(o,JSON.parse(JSON.stringify(LVL[st.lv].set)),{level:st.lv});save();regen();view('drill');lbProg(t('lbPass').replace('{p}',st.pass))}
+ else if(st.t==='drill'){const o=O();Object.assign(o,JSON.parse(JSON.stringify(LVL[st.lv].set)),{level:st.lv});save();regen();DTAB='ai';view('drill');lbProg(t('lbPass').replace('{p}',st.pass))}
  else if(st.t==='timer'){let tk=tkTaskFor(st.k);if(!tk){tk={id:uid(),k:st.k,min:20,star:0};S.task.list.push(tk);save()}tkOpen(tk.id)}}
 function lsPass(){if(!LS||LS.passed)return;LS.passed=true;$('#lbar').classList.add('ok');$('#lbProg').textContent='✓ '+t('lbGreat');tkChime();if(S.voice)speak(t('lbGreat'));
  setTimeout(()=>{if(!LS)return;if(playing)toggle();if(!$('#tkFull').hidden)tkClose();lbHide();LS.passed=false;view('lesson');lsAdvance()},1300)}
@@ -2983,7 +2999,7 @@ function LH(type,d){const c=crInit();
  else if(type==='drill'&&(st.t==='song'||st.t==='drill')){if(Math.min(d.pitch,d.rhythm)>=st.pass)lsPass();else{LS.tries=(LS.tries||0)+1;lbProg(t('lbTry').replace('{a}',d.pitch).replace('{b}',d.rhythm).replace('{p}',st.pass))}}
  else if(type==='task'&&st.t==='timer'&&d.k===st.k)lsPass()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ls]');if(a){openLesson(a.dataset.ls);return}
- const sg=e.target.closest('[data-song]');if(sg){if(LS)lbHide();songLoad(sg.dataset.song,66);view('drill');return}
+ const sg=e.target.closest('[data-song]');if(sg){if(LS)lbHide();songLoad(sg.dataset.song,66);DTAB='ai';view('drill');return}
  const w=e.target.closest('[data-wish]');if(w){crInit().wish.splice(+w.dataset.wish,1);save();songsUI();return}
  const r=e.target.closest('[data-rate]');if(r&&LS){LS.rate=+r.dataset.rate;const l=LX[LS.lid];(S.course.rate[today()]||(S.course.rate[today()]={}))[l.id]=LS.rate;save();renderLesson();return}
  const id=e.target.id;
@@ -3883,19 +3899,22 @@ function plUI(){if(!PL)return;$('#plHalf').hidden=$('#plNt').hidden=$('#plEt').h
 $$('#plSpd button').forEach(b=>b.onclick=()=>{PL.slow=+b.dataset.v;if(PL.et)etLoadSC();else songLoad(PL.key,plTempo());plUI()});
 $$('#plNt button').forEach(b=>b.onclick=()=>{O().nt=b.dataset.v;save();syncD();show();plUI()});
 $('#plGuide').onchange=e=>{const o=O();o.gClick=o.gPos=e.target.checked?1:0;save();syncD()};
-$('#plBack').onclick=()=>{if(PL&&PL.lesson&&LS)view('lesson');else view(PL&&PL.et?'etude':'songs')};
+$('#plBack').onclick=()=>{if(PL&&PL.lesson&&LS)view('lesson');else if(PL&&isSv(PL.et)){DTAB='mst';view('drill')}else view(PL&&PL.et?'etude':'songs')};
 const DMV=[];function placeDrill(w){if(!DMV.length)[$('#score').closest('.card'),$('#dDemo'),$('#dGo'),$('#live').closest('.card'),$('#rep')].forEach(n=>DMV.push([n,n.parentNode,n.nextSibling]));
  if(w==='play'){const sl=['#plA','#plB','#plB','#plD','#plE'];DMV.forEach(([n],i)=>$(sl[i]).appendChild(n))}
  else if(DMV[0][0].parentNode!==DMV[0][1])[...DMV].reverse().forEach(([n,p,nx])=>p.insertBefore(n,nx))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)openSong(b.dataset.sg,!!b.dataset.auto)});
 /* ---- 美斯特二胡老師：練習曲（資料由 etudes/compose.py 產生） ---- */
-let ETD=null,etP=null,ETF=0;
+let ETD=null,etP=null,ETF=0,SVD=null,svP=null,SVF=0,DTAB='ai';
 function etLoad(){if(ETD)return Promise.resolve(ETD);if(!etP)etP=fetch('etudes/etudes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{ETD=j.etudes;return ETD}).catch(()=>{etP=null;return null});return etP}
+/* 美斯特老師 100 首視譜練習曲（資料由 etudes/sight.py 產生；id 以 v 開頭） */
+function svLoad(){if(SVD)return Promise.resolve(SVD);if(!svP)svP=fetch('etudes/sight.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SVD=j.etudes;return SVD}).catch(()=>{svP=null;return null});return svP}
+const isSv=id=>typeof id==='string'&&id[0]==='v',etList=id=>isSv(id)?SVD:ETD,etGet=id=>{const L=etList(id);return L&&L.find(x=>x.id===id)},anyLoad=id=>isSv(id)?svLoad():etLoad();
 const etFr=x=>Array.isArray(x)?x[0]/x[1]:x;
 const KSMAJ={'0':0,'1':7,'2':2,'3':9,'4':4,'5':11,'-1':5,'-2':10,'-3':3,'-4':8};
 const TECHK={fast:'eqFast',slow:'eqSlow',slur:'eqSlur',det:'eqDet',stac:'eqStac',acc:'eqAcc',tr:'eqTr',mo:'eqMo',gr:'eqGr',trip:'eqTrip',sext:'eqSext',chrom:'eqChrom',shift:'eqShift',mix:'eqMix',dyn:'eqDyn',tie:'eqTie',rest:'eqRest'};
 const TECHO=['fast','slow','slur','det','stac','acc','tr','mo','gr','trip','sext','chrom','shift','mix','dyn','tie','rest'];
-const etTitle=e=>t('etTitle').replace('{n}',e.no),etKey=e=>e.key.replace(/^([A-G])b$/,'$1♭')+' '+t('etM_'+e.mode),etTech=e=>TECHO.filter(x=>e.tech.includes(x)).map(x=>t(TECHK[x]));
+const etTitle=e=>t(isSv(e.id)?'svTitle':'etTitle').replace('{n}',e.no),etKey=e=>e.key.replace(/^([A-G])b$/,'$1♭')+' '+t('etM_'+e.mode),etTech=e=>TECHO.filter(x=>e.tech.includes(x)).map(x=>t(TECHK[x]));
 const sdv=a=>{if(!a||!a.length)return 0;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)};
 const drift=a=>{if(!a||a.length<6)return 0;const k=Math.max(2,Math.floor(a.length/3));return med(a.slice(-k))-med(a.slice(0,k))};
 const upN=m=>{if(SC&&SC.ks!=null){const tp=KSMAJ[SC.ks]||0,sc=[0,2,4,5,7,9,11].map(x=>(x+tp)%12);for(const q of [1,2])if(sc.includes((m+q)%12))return m+q}return m+2};
@@ -3937,6 +3956,19 @@ function etMarks(sc,ps,cf,s,W,X0){const N=sc.notes;let h='';const Yd=(p,d)=>p.y0
  N.forEach((n,i)=>{if(n.r||!(n.a||'').includes('3')){if(run.length)flushT();return}run.push(i);sum+=n.d;if(sum>.999)flushT()});
  return h}
 /* 列表 */
+/* 視譜頁：AI 出題／美斯特 100 首 */
+function dTabUI(){$$('#dTab button').forEach(b=>b.classList.toggle('sel',b.dataset.v===DTAB));$('#dMst').hidden=DTAB!=='mst';$('#dAI').hidden=DTAB==='mst';
+ if(DTAB==='mst')svUI();else if(SC&&SC.et&&!(P&&P.on)){stopDemo();regen()}}
+$('#dTab').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===DTAB)return;DTAB=b.dataset.v;dTabUI()};
+async function svUI(){const box=$('#svCards');
+ $('#svLv').innerHTML=[0,1,2,3,4,5,6].map(l=>`<button data-v="${l}" class="${SVF===l?'sel':''}">${l?t('etLvN').replace('{n}',l):t('etAll')}</button>`).join('');
+ if(!SVD){box.innerHTML=`<p class="mut">${t('etLoading')}</p>`;await svLoad();if(!SVD){box.innerHTML=`<p class="mut">${t('etFail')}</p>`;return}}
+ box.innerHTML=[1,2,3,4,5,6].filter(l=>!SVF||SVF===l).map(l=>{const es=SVD.filter(e=>e.lv===l);if(!es.length)return'';
+  return `<p class="lbl" style="margin-top:.9rem">${t('etLvN').replace('{n}',l)} · ${t('etL'+l)} · ${es[0].no}–${es[es.length-1].no}</p>`+es.map(e=>{const bs=etBestOf(e.id);
+   return `<div class="sgc"><div class="sgh"><b>${esc(etTitle(e))}</b><span class="lvd" title="${t('etDiff')}">${'★'.repeat(e.lv)}${'☆'.repeat(6-e.lv)}</span></div>`+
+    `<p class="mut">${esc(etKey(e))} · ${e.time==='mix'?t('tMix'):e.time} · ${esc(e.tempoMark)} · ${t('svBars').replace('{n}',e.meters.length)}</p><div class="etch">${etTech(e).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>`+
+    `<div class="sgf"><span class="mut">${bs?t('plBest').replace('{n}',bs):''}</span><span class="etbt"><a class="btn alt" href="${e.midi}" download>⬇ MIDI</a><button class="btn" data-et="${e.id}"><svg class="ic"><use href="#i-play"/></svg><span>${t('etGo')}</span></button></span></div></div>`}).join('')}).join('')}
+$('#svLv').onclick=e=>{const b=e.target.closest('button');if(!b)return;SVF=+b.dataset.v;svUI()};
 const etBestOf=id=>(S.etBest||{})[id]||0;
 async function etUI(){const box=$('#etCards');
  $('#etLv').innerHTML=[0,1,2,3,4,5,6].map(l=>`<button data-v="${l}" class="${ETF===l?'sel':''}">${l?t('etLvN').replace('{n}',l):t('etAll')}</button>`).join('');
@@ -3949,14 +3981,14 @@ async function etUI(){const box=$('#etCards');
 $('#etLv').onclick=e=>{const b=e.target.closest('button');if(!b)return;ETF=+b.dataset.v;etUI()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-et]');if(b)openEtude(b.dataset.et,0)});
 const ETSPD=[1,.75,.5];
-function etLoadSC(){const e=ETD&&ETD.find(x=>x.id===PL.et);if(!e)return;if(P&&P.on)stopDrill();stopDemo();SC=etSC(e,Math.round(e.tempo*ETSPD[PL.slow||0]));LR=null;syncD();show();$('#rep').hidden=true;live(t('ready'))}
-function openEtude(id,auto){etLoad().then(()=>{const e=ETD&&ETD.find(x=>x.id===id);if(!e)return;if(LS&&LS.tool)lbHide();
+function etLoadSC(){const e=etGet(PL.et);if(!e)return;if(P&&P.on)stopDrill();stopDemo();SC=etSC(e,Math.round(e.tempo*ETSPD[PL.slow||0]));LR=null;syncD();show();$('#rep').hidden=true;live(t('ready'))}
+function openEtude(id,auto){anyLoad(id).then(()=>{const e=etGet(id);if(!e)return;if(LS&&LS.tool)lbHide();
  PL={et:id,slow:PL&&PL.et===id?PL.slow:S.role==='senior'?(e.tempo>100?2:1):S.role==='beginner'&&e.tempo>90?1:0,lesson:0};const o=O();if(o.gClick==null)o.gClick=1;save();
  etLoadSC();view('play');if(auto)setTimeout(()=>{if($('#v-play').classList.contains('on')&&!(P&&P.on))startDrill()},450)})}
-function etPlUI(){const e=ETD&&ETD.find(x=>x.id===PL.et);if(!e)return;
+function etPlUI(){const e=etGet(PL.et);if(!e)return;
  $('#plTitle').innerHTML=`<svg class="mstlogo" width="28" height="28" aria-hidden="true" style="margin:-.2rem .35rem 0 0"><use href="#i-mst"/></svg>${esc(etTitle(e))}`;
  $('#plIntro').hidden=false;$('#plIntro').textContent=`${etKey(e)} · ${e.time==='mix'?t('tMix'):e.time} · ${e.tempoMark}　${t('etFocus')}：${etTech(e).join('、')}`;
- $('#plBackT').textContent=t('nEtude');$('#plOpt').hidden=false;
+ $('#plBackT').textContent=t(isSv(e.id)?'tDrill':'nEtude');$('#plOpt').hidden=false;
  $$('#plSpd button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===(PL.slow||0)));$('#plGuide').checked=!!O().gClick;$$('#plNt button').forEach(b=>b.classList.toggle('sel',b.dataset.v===O().nt));
  const bs=etBestOf(e.id);$('#plBest').textContent=bs?t('plBest').replace('{n}',bs):'';$('#plBest').hidden=!bs;
  $('#plEt').innerHTML=`<span class="mstmark"><svg class="mstlogo" width="34" height="34" aria-hidden="true"><use href="#i-mst"/></svg><span><b>${t('mstName')}</b><small>MEISTER ERHU TEACHER</small></span></span><a class="btn alt" href="${e.midi}" download>⬇ ${t('etMidi')}</a>`}
@@ -4004,7 +4036,7 @@ function etTeach(R,rs,c){const role=S.role||'free',I=etAnalyze(R),dyn=c==null?nu
   diag=o=>fill(t((det?'tcd_':'tc_')+o.k),o)+bars(o),fix=o=>fill(t((det?'tfd_':'tf_')+o.k),o),
   R0={s:score,p:rs.pitch,r:rs.rhythm,d:dyn==null?'—':dyn+'%'},hd=x=>x.replace('{s}',R0.s).replace('{p}',R0.p).replace('{r}',R0.r).replace('{d}',R0.d).replace('{n}',L.length);
  S.etBest=S.etBest||{};const old=S.etBest[SC.et]||0;let xp=0;if(score>old){S.etBest[SC.et]=score;if(old<60&&score>=60)xp+=30;if(old<90&&score>=90)xp+=20;save()}
- const rk={beginner:'B',student:'S',senior:'E',free:'F'}[role]||'F',nx=ETD&&ETD.find(e=>e.no===(ETD.find(x=>x.id===SC.et)||{}).no+1);
+ const rk={beginner:'B',student:'S',senior:'E',free:'F'}[role]||'F',EL=etList(SC.et),nx=EL&&EL.find(e=>e.no===(etGet(SC.et)||{}).no+1);
  let h=`<div class="mstT${role==='senior'?' big':''}"><div class="mstTh"><svg class="mstlogo" width="30" height="30" aria-hidden="true"><use href="#i-mst"/></svg><b>${t('mstName')}</b><span class="mut">· ${t('tcRole_'+role)}</span></div>`;
  h+=`<p><span class="mstSc">${score}</span> <span class="mut">/ 100</span></p>`;
  if(!L.length){h+=`<p>${hd(t('tcGood'+rk))}</p>`}
